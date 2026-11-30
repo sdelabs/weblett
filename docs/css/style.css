@@ -20,7 +20,6 @@ html, body {
     height: 100%;
     margin: 0;
     font-family: sans-serif;
-    /* overflow: hidden; /* Voorkom scrollen van de hele pagina */
     background-color: var(--color-bg-main);
 }
 
@@ -50,7 +49,7 @@ table {
     border-right: 2px solid var(--color-bg-main);
 }
 
-/* --- 6. INTERACTIE (Knoppen & Sliders) --- */
+/* --- 3. INTERACTIE (Knoppen & Sliders) --- */
 button {
 	color: white; 
     background: var(--color-button);
@@ -61,14 +60,6 @@ button {
 
 button:disabled { background: var(--color-button-disabled); cursor: not-allowed; }
 
-/* some general styles */ 
-/* table, th, td { */
-th, td {
-    /* border: 1px solid gainsboro; /* for debugging */ */
-    /* border-collapse: collapse; */
-    /* white-space: nowrap; */
-}
-  
 /* sliders - depend on webkit, make this better ! */
 
 .slidecontainer {
@@ -157,7 +148,6 @@ input[type="number"].spinner {
 }
 
 .td-lt {
-	/* min-width:110px; */ 
 	color:black;
 	background-color: var(--color-lt); /* #bccad6; */
 }
@@ -179,57 +169,38 @@ input[type="number"].spinner {
 .controlTable {
   padding: 10px;
   max-width:400px;
-  max-height:220px; 
-	height:auto;
-	/* outline: 1px dashed magenta; */
+  height:auto;
+  /* outline: 1px dashed magenta; */
 }
 
 #tableGraph {
     width: 100%;
 }
 
-/* added to the other (duplicate?) graph
-.graph {
-  padding: 10px;
-  max-width:800px;
-  max-height:440px; 
-}
-*/
-
-/* Style stateTable */
 .stateTable {
   grid-area: stateTable;
-  /* background-color:#daebe8; */
 }
 
-/* Style controlTable */
 .controlTable {
   grid-area: controlTable;
-  /* background-color:#daebe8; */
-  /* align-self: end; */
 }
 
-/* Style the graph */
 .graph {
   grid-area: graph;
   padding: 10px;
   max-width:800px;
   max-height:440px; 
-  /* background-color:#daebe8; */
-  /* height: 300px; /* Should be removed. Only for demonstration */
 }
 
 .chartCanvas {
 	height: 100%;
 	width:  100%;
-	/* position: relative; */
 }
 
 /* Style the footer */
 .footer {
   grid-area: footer;
-  background-color: LightGrey;
-  /* padding: 10px; */
+  background-color: lightgrey;
   text-align: center;
 }
 
@@ -242,13 +213,12 @@ input[type="number"].spinner {
     gap: 10px;
     padding: 10px;
     background-color: var(--color-bg-main);
-    /* overflow: hidden; */
 }
+
 /* --- 3a. Brede Layout (Desktop) --- */
 @media (min-width: 1001px) {
     .grid-container {
         grid-template-columns: 380px 1fr;
-		/* grid-template-rows: auto 1fr auto; */
 		grid-template-rows: auto auto auto auto 1fr;
         grid-template-areas: 
             "header       header"
@@ -256,15 +226,12 @@ input[type="number"].spinner {
             "controlTable graph"
             "footer       footer"
 			".			  .";
-    }
-    
-    /* .controlTable { align-self: end; } */
+    }    
 }
 
 /* --- Smalle Layout (PDF ernaast / Scherm < 800px) --- */
 @media (max-width: 1000px) {
     .grid-container {
-		/* display: grid; */
         grid-template-columns: auto 1fr; /* was 1fr 1fr */
         /* Alleen header, tabellen en grafiek. Geen footer-rij. */
         grid-template-rows: auto auto 1fr; 
@@ -272,7 +239,6 @@ input[type="number"].spinner {
             "header       header"
             "stateTable   controlTable"
             "graph        graph";
-        /* height: 100vh; */
 		overflow: auto; /* maak scrollen weer mogelijk */
     }
 
