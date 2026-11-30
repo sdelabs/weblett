@@ -692,7 +692,6 @@ function processIncoming(line) {
 			//saveButton.style.backgroundColor = good
 		}
 	   */
-	}
 	
 	if (testRunning) {
 		// showData()
