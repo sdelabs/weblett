@@ -629,7 +629,7 @@ function processDeviceInfo(token) {
 	        document.getElementById("resLabel").style.visibility = 'visible'
 	        resRadio.disabled = false
 	    }
-	    if (config & MSG.HW_BTS.K_TYPE) { 
+	    if (config & HW_BITS.K_TYPE) { 
 	        document.getElementById("ktype").innerHTML = "K-Type"
 	        document.getElementById("tmpLabel").style.visibility = 'visible'
 	    } 
