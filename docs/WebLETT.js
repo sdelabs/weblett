@@ -559,7 +559,7 @@ function clearData(override = false) {
 
 // If the received data is a (measurement) sample we extract, show and store the data
 function processMeasurementData(token) {
-	console.info('process Measurement Data:', token)
+	if (debug) console.info('process Measurement Data:', token)
     const prefix = token[0]
     
     if (prefix === MSG.POSITION) {
@@ -584,6 +584,7 @@ function processMeasurementData(token) {
     }
 	if (prefix === MSG.RESISTANCE) { // resistance
 		const value = parseFloat(token.slice(1))
+		let resistance
 		if (value < 1000) {
 			resistance = value.toFixed(2)
 		} else if (value > 1250000) { // consider this as overflow value
@@ -605,12 +606,12 @@ function processMeasurementData(token) {
 
 // Received token is LETT device (configuration) information
 function processDeviceInfo(token) {
-	console.info('process Device Info:', token)
+	if (debug) console.info('process Device Info:', token)
 	const prefix = token[0]
 
     if (prefix === MSG.SW_VERSION) {
         const version = token.slice(1)
-        document.getElementById('swver').innerText = '&nbsp;V' + version
+        document.getElementById('swver').innerText = ' V' + version
         LETTSoftwareVersion = version
     }
 
@@ -636,6 +637,17 @@ function processDeviceInfo(token) {
 	}
 }
 
+function processTestEnd(token) {
+    testRunning = false
+    testEndReason = parseInt(token.slice(1))
+    showMessage('test finished: ' + TEST_END_REASONS[testEndReason], goodWarning)
+    upButton.disabled = false
+    downButton.disabled = false
+    startButton.innerHTML = "START"
+    startButton.style.backgroundColor = '#667292'
+    saveButton.disabled = false
+    clearButton.disabled = false
+}
 
 function processIncoming(line) {
 	if (debug) console.log('line:', line)
@@ -648,141 +660,25 @@ function processIncoming(line) {
 	tokens.forEach(token => {
         if (MEASUREMENT_PREFIXES.has(token[0])) processMeasurementData(token)
         if (DEVICE_INFO_PREFIXES.has(token[0])) processDeviceInfo(token)
-        // if (token[0] === MSG.TEST_END)            processTestEnd(token)
+        if (token[0] === MSG.TEST_END)          processTestEnd(token)
     })
    
 	
-	var data = tokens; // data is 'old' and will be replaced by tokens
-	for (i = 0; i<data.length; i++) {
-		//console.log(data[i]);
-		/////////////////////////////////////////////////////////////////////////////////
-		// Here's the 'normal data' as sent during measurements or when the LETT is idle.
-		// standard data package (force, position, time, resistance, temperature
-	   /* measurement data handled in the new processMeasurementData
-		if (data[i].startsWith('p')) { // position
-			//console.log('p', data[i].split('p'))
-			pos = parseFloat(data[i].split('p')[1])
-			dataPoint[posPos] = pos
-			document.getElementById("pos").innerHTML=(pos - tareDisplacementValue).toFixed(2)
-			//myChart.config.data.datasets[0].data[samples%100].x=pos
-		}
-
-		if (data[i].startsWith('f')) { // force
-			if (debug) console.log('f', data[i].split('f'))
-			force = parseFloat(data[i].split('f')[1])
-			dataPoint[posFor] = force
-			document.getElementById("frc").innerHTML=(force - tareForceValue).toFixed(2)
-			//myChart.config.data.datasets[0].data[samples%100].y=force
-		}
-
-		if (data[i].startsWith('t')) { // timestamp
-			//console.log('t', data[i].split('t'))
-			LETTtime = parseFloat(data[i].split('t')[1])
-			dataPoint[posTim] = LETTtime
-			if (testRunning) {
-				document.getElementById("tim").innerHTML=LETTtime
-			}
-		}
-
-		if (data[i].startsWith('r')) { // resistance
-			//console.log('f', data[i].split('f'));
-			res = parseFloat(data[i].split('r')[1]);
-			if (res < 1000) {
-				res = res.toFixed(2)
-			} else if (res > 1250000) {
-				res = -1
-			} else {
-				res = res.toFixed(0)
-			}
-			
-			dataPoint[posRes] = res
-			document.getElementById('resLabel').style.visibility='visible'
-			document.getElementById("res").innerHTML=res;
-			resRadio.disabled = false
-		}
-
-		if (data[i].startsWith('k')) { // k-type temperature
-			//console.log('f', data[i].split('f'));
-			temp = parseFloat(data[i].split('k')[1]);
-			dataPoint[posTem] = temp
-			document.getElementById("tmp").innerHTML=temp;
-		}
+	// TODO: remove this after all LETTs have been verified having new firmware
+    tokens.forEach(token => {
+        if (token.indexOf('V') != -1) {
+            console.warn('*** old protocol data: ', token)
+            document.getElementById("num").innerHTML = "LETT " + parseInt(token.split('V')[1])
+        }
+        if (token.startsWith('L')) {
+            console.warn('*** old protocol data: ', token)
+            const s = parseInt(token.split('L')[1])
+            if (s == 1) { sensorType = 100; document.getElementById("sensor100").checked = true }
+            if (s == 5) { sensorType = 500; document.getElementById("sensor500").checked = true }
+        }
+    })
 		
-		if (data[i].startsWith('n')) { // cycle number
-			// console.log('n', data[i], data[i].split('n'));
-			num = parseFloat(data[i].split('n')[1]);
-			dataPoint[posNum] = num
-			document.getElementById("cycl").innerHTML=num;
-		}
-	   */
-		
-		/////////////////////////////////////////////////////////////////////////////////		
-		// Here's the 'administrative data' as sent during initialisation.
-		// standard data package (LETT number, software version, installed loadcell,
-		// presence of ADC and/or K-Type temperature sensor
-		//if (data[i].startsWith('V')) { // LETT number
-		if (data[i].indexOf('V') != -1) { // LETT number (OBSOLETE - OLD PROTOCOL VERSION)
-			console.warn('*** old protocol data: ', data[i]);
-			if(debug) console.log('V', data[i].split('V')[1]);
-			n = parseInt(data[i].split('V')[1]);
-			document.getElementById("num").innerHTML="LETT " + n;
-		}				
-
-		// configuration info (
-		if (data[i].startsWith('L')) { // Loadcell / Sensor installed (OBSOLETE - OLD PROTOCOL VERSION)
-			console.warn('*** old protocol data: ', data[i]);
-			s = parseInt(data[i].split('L')[1]);
-			if (s==1) {
-				sensorType = 100;
-				document.getElementById("sensor100").checked=true;
-			}
-			if (s==5) {
-				sensorType = 500;
-				document.getElementById("sensor500").checked=true;
-			}
-		}
-
-	   /*
-		if (data[i].startsWith('W')) { // Versionstring new style
-			v = data[i].split('W')[1].substr(0);
-			document.getElementById('swver').innerText = ' V' + v
-			LETTSoftwareVersion = v
-			if (debug) console.log('LETT Software V', LETTSoftwareVersion)
-		}
-
-		if (data[i].startsWith('X')) { // LETT number (new style)
-			n = parseInt(data[i].split('X')[1]);
-			document.getElementById("num").innerHTML="LETT " + n;
-			LETTnumber = n;
-			if (debug) console.log('LETTnumber', LETTnumber)
-		}
-	
-		//////////////////////////////////////////////////////////////////////
-		// Hardware config (bitwise)
-		// 0001 - 100 kg installed, 0010 - 500 kg installed
-		// 0100 - ADS1115 installed, 1000 - MPC (K-type) installed.		
-		if (data[i].startsWith('Y')) { // Hardware config (fourpoint / K-Type)
-			h = parseInt(data[i].split('Y')[1]);
-			if (h &  1) {
-				sensorType = 100;
-				document.getElementById("sensor100").checked=true;
-			}
-			if (h &  2) {
-				sensorType = 500;
-				document.getElementById("sensor500").checked=true;
-			}
-			if (h &  4) {
-				document.getElementById("4pts").innerHTML="4Point";
-				document.getElementById("resLabel").style.visibility='visible'
-				resRadio.disabled = false // implicit reference to html, 
-			}
-			if (h & 16) {
-				document.getElementById("ktype").innerHTML="K-Type";
-				document.getElementById("tmpLabel").style.visibility='visible'
-			}
-		}
-	   */
-		
+	   /* 
 		if (data[i].startsWith('C')) { // End of test
 			console.log(data[i])
 			testRunning = false;
@@ -795,8 +691,9 @@ function processIncoming(line) {
 			clearButton.disabled = false
 			//saveButton.style.backgroundColor = good
 		}
-
-	}		
+	   */
+	}
+	
 	if (testRunning) {
 		// showData()
 		unsavedData = true
