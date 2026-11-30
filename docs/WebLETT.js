@@ -342,6 +342,7 @@ function startTest() {
     }
     
     saveParameterCookies()
+	console.info('LETTString: ', LETTString)
     sendToLETT(LETTString)
 }
 
