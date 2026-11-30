@@ -604,15 +604,26 @@ function processMeasurementData(token) {
 
 function processIncoming(line) {
 	if (debug) console.log('line:', line)
+	// incoming is mostly confusing users. it's gone from the gui.
 	// document.getElementById("info").style.color = 'darkGrey'
 	// document.getElementById("info").innerHTML=line
+
+	// the new, cleaner processIncoming...
 	var tokens = line.split(';')
+	tokens.forEach(token => {
+        if (MEASUREMENT_PREFIXES.has(token[0])) processMeasurementData(token)
+        // if (DEVICE_INFO_PREFIXES.has(token[0]))  processDeviceInfo(token)
+        // if (token[0] === MSG.TEST_END)            processTestEnd(token)
+    })
+   
+	
 	var data = tokens; // data is 'old' and will be replaced by tokens
 	for (i = 0; i<data.length; i++) {
 		//console.log(data[i]);
 		/////////////////////////////////////////////////////////////////////////////////
 		// Here's the 'normal data' as sent during measurements or when the LETT is idle.
 		// standard data package (force, position, time, resistance, temperature
+	   /* measurement data handled in the new processMeasurementData
 		if (data[i].startsWith('p')) { // position
 			//console.log('p', data[i].split('p'))
 			pos = parseFloat(data[i].split('p')[1])
@@ -668,6 +679,8 @@ function processIncoming(line) {
 			dataPoint[posNum] = num
 			document.getElementById("cycl").innerHTML=num;
 		}
+	   */
+		
 		/////////////////////////////////////////////////////////////////////////////////		
 		// Here's the 'administrative data' as sent during initialisation.
 		// standard data package (LETT number, software version, installed loadcell,
