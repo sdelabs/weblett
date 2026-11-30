@@ -52,7 +52,7 @@ function getParameterCookies() {
 	// testCyclesIndex = getCookie("LETTcyclesIndex")
 	if (testCycles == "") testCycles = 8
 	if (debug) console.log('cycles', testCycles)
-	cyclesSlider.value = testCycles
+	cyclesSpinner.value = testCycles
 	// cyclesText.innerText = testCycles
 	
 }
