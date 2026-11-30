@@ -622,19 +622,21 @@ function processDeviceInfo(token) {
 
     if (prefix === MSG.HW_CONFIG) {
         const config = parseInt(token.slice(1))
-        if (config & 1)  { sensorType = 100; document.getElementById("sensor100").checked = true }
-        if (config & 2)  { sensorType = 500; document.getElementById("sensor500").checked = true }
-		if (config & HW_CONFIG.FOUR_POINT) { 
+        if (config & HW_BITS.SENSOR_100)  { sensorType = 100; document.getElementById("sensor100").checked = true }
+        if (config & HW_BITS.SENSOR_500)  { sensorType = 500; document.getElementById("sensor500").checked = true }
+		if (config & HW_BITS.FOUR_POINT) { 
 	        document.getElementById("4pts").innerHTML = "4Point"
 	        document.getElementById("resLabel").style.visibility = 'visible'
 	        resRadio.disabled = false
 	    }
-	    if (config & HW_CONFIG.K_TYPE) { 
+	    if (config & MSG.HW_BTS.K_TYPE) { 
 	        document.getElementById("ktype").innerHTML = "K-Type"
 	        document.getElementById("tmpLabel").style.visibility = 'visible'
 	    } 
 	}
 }
+
+
 function processIncoming(line) {
 	if (debug) console.log('line:', line)
 	// incoming is mostly confusing users. it's gone from the gui.
