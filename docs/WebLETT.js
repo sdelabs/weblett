@@ -277,6 +277,49 @@ function stopTest() {
 	startButton.style.backgroundColor = 'LightRed'
 }
 
+function validateTestSettings() {
+    startEnabled = true
+    checkTestType()
+    checkSensorType()
+    if (testType != testTypeData) {
+        checkTestSpeed()
+        checkTestForce()
+        checkTestTarget()
+        checkTestCycles()
+    }
+    checkUnsavedData()
+    if (!startEnabled) {
+        showMessage(errorMessage, badWarning)
+        return false
+    }
+    return true
+}
+
+function startTest() {
+    makeStartString()
+    clearData()
+    tareForceValue = 0
+    tareDisplacementValue = 0
+    dataPoint = []
+    testRunning = true
+    testStarted = Date().toLocaleString()
+    
+    // UI updates
+    showMessage('test running', goodWarning)
+    startButton.innerHTML = "STOP"
+    startButton.style.backgroundColor = 'LightRed'
+    upButton.disabled = true
+    downButton.disabled = true
+    document.getElementById('smplLabel').style.visibility = 'visible'
+    if (subtestType == subtestTypeCyclic) {
+        document.getElementById('cycLabel').style.visibility = 'visible'
+        document.getElementById('cycl').style.visibility = 'visible'
+    }
+    
+    saveParameterCookies()
+    sendToLETT(LETTString)
+}
+
 function startStop() {
 	console.log("start/stop pressed");
 	startButton.style.backgroundColor = 'LightSalmon'
@@ -286,6 +329,8 @@ function startStop() {
         return
     }
  
+	// Moves to validateTestSettings
+   /* 
 	startEnabled = true; // the tests will disable if conditions are not met.
 	checkTestType();
 	checkSensorType();
@@ -295,8 +340,12 @@ function startStop() {
 		checkTestTarget();
 		checkTestCycles();
 	}
+   */
+
+    // Goes to startTest()
+   /*
 	makeStartString();
-	checkUnsavedData();
+	checkUnsavedData(); // in validateTestSettings() 
 	if (!startEnabled) {
 		//console.log('no start');
 		showMessage(errorMessage, badWarning);
@@ -325,6 +374,7 @@ function startStop() {
 		console.log('LETTString', LETTString);
 		sendToLETT(LETTString);
 	}
+   */
 }
 
 function sendToLETT(str) {
