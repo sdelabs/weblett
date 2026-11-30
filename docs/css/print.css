@@ -1,36 +1,16 @@
-/* --- Print-specifieke stijlen --- */
 @media print {
-    /* Verberg alle knoppen, sliders en navigatie */
-    button, 
-    .slidecontainer, 
-    .header, 
-    .footer,
-    input[type="radio"] {
-        display: none !important;
-    }
-
-    /* Zorg dat de tabel en grafiek de volle breedte gebruiken */
     .grid-container {
-        display: block; /* Haal de grid-layout weg voor print */
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "graph        graph"
+            "stateTable   controlTable";
     }
 
-    .stateTable, .controlTable, .graph {
-        max-width: 100%;
-        width: 100%;
-        padding: 0;
-        margin-bottom: 20px;
-    }
-
-    /* Forceer achtergrondkleuren (browsers zetten dit vaak uit om inkt te sparen) */
-    .td-dk, .tdi-dk {
-        background-color: #8d9db6 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    /* Maak de grafiek mooi groot op de pagina */
-    canvas {
-        max-width: 100% !important;
-        height: auto !important;
-    }
+    .graph        { grid-area: graph; }
+    .stateTable   { grid-area: stateTable; }
+    .controlTable { grid-area: controlTable; }
+    .header       { display: none; }
+    .footer       { display: none; }
 }
