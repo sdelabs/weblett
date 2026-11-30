@@ -12,7 +12,7 @@ const clearButton = document.getElementById('clear-button');
 const speedSlider = document.getElementById('speed-slide');
 const targetSlider = document.getElementById('target-slide');
 const forceSlider = document.getElementById('force-slide');
-const cyclesSlider = document.getElementById('cycle-input');
+const cyclesSpinner = document.getElementById('cycles-input');
 const statusText = document.getElementById('status-text');
 const freeText = document.getElementById('free-text');
 
