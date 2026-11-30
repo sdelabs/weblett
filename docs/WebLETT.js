@@ -325,10 +325,13 @@ function startStop() {
 	startButton.style.backgroundColor = 'LightSalmon'
 
 	if (testRunning) {
+		console.log('testRunning')
         stopTest()
         return
     }
- 
+
+	if (validateTestSettings()) startTest()
+	
 	// Moves to validateTestSettings
    /* 
 	startEnabled = true; // the tests will disable if conditions are not met.
