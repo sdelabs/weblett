@@ -52,7 +52,7 @@ toggleLocale.addEventListener('click', () => {
 	toggleLocale.textContent = (currentLocale === 'nl-NL') ? 'data (NL)' : 'data (US)';
 });
 
-cyclesSlider.oninput = function() {
+cyclesSpinner.oninput = function() {
 	testCycles = parseInt(this.value)
 	// console.log(this.value, cyclesList[testCyclesIndex])
 	// cyclesText.innerText = cyclesList[testCyclesIndex]
@@ -74,7 +74,7 @@ function updateParams(modeName) {
     speedSlider.disabled  = !p.speed;
     targetSlider.disabled = !p.target;
     forceSlider.disabled  = !p.force;
-    cyclesSlider.disabled = !p.cycles;
+    cyclesSpinner.disabled = !p.cycles;
 
     // visuele feedback (flets maken)
     speedText.style.opacity  = p.speed  ? "1" : "0.3";
@@ -92,10 +92,10 @@ function setControlState(speed, target, force, cycles) {
     targetText.style.opacity = target ? 1 : 0.3;
     forceSlider.disabled = !force;
     forceText.style.color = force ? "black" : "lightgrey";
-    cyclesSlider.disabled = !cycles;
+    cyclesSpinner.disabled = !cycles;
 	cyclesText.style.color = cycles ? "black" : "lightgrey";    
 }
-// parameters: (enable the) speedSlider, targetSlider, forceSlider, cyclesSlider
+// parameters: (enable the) speedSlider, targetSlider, forceSlider, cyclesSpinner
 function failClicked()  { setControlState(true, false, false, false); }
 function creepClicked() { setControlState(true, false, true, false); }
 function relaxClicked() { setControlState(true, true, false, false); }
