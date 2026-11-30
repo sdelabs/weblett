@@ -1,4 +1,7 @@
+/* --- Print-specifieke stijlen --- */
 @media print {
+
+    /* Layout: graph bovenaan, tabellen naast elkaar eronder */
     .grid-container {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -11,6 +14,34 @@
     .graph        { grid-area: graph; }
     .stateTable   { grid-area: stateTable; }
     .controlTable { grid-area: controlTable; }
-    .header       { display: none; }
-    .footer       { display: none; }
+
+    /* Verberg wat niet relevant is voor print */
+    .header,
+    .footer,
+    button, 
+    .slidecontainer, 
+    input[type="radio"] {
+        display: none !important;
+    }
+
+    /* Tabellen volle breedte */
+    .stateTable, .controlTable, .graph {
+        max-width: 100%;
+        width: 100%;
+        padding: 0;
+        margin-bottom: 20px;
+    }
+
+    /* Forceer achtergrondkleuren */
+    .td-dk, .tdi-dk {
+        background-color: #8d9db6 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    /* Grafiek */
+    canvas {
+        max-width: 100% !important;
+        height: auto !important;
+    }
 }
