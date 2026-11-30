@@ -840,14 +840,16 @@ async function getReader() {
 	setTimeout(function () {
 		if (debug) console.log('Timer expired')
 		USBconnected = true;
-		sendToLETT('P\n')
+		// sendToLETT('P\n')
+		sendToLETT(CMD.PRINT + '\n')
 		console.log('request version info')
-		sendToLETT('V\n')
-	        //connectButton.innerText = '🔌 Disconnect';
-        	connectButton.disabled = true;
-        	startButton.disabled = false;
-        	upButton.disabled = false;
-        	downButton.disabled = false;
+		// sendToLETT('V\n')
+		sendToLETT(CMD.VERSION + '\n')
+		//connectButton.innerText = '🔌 Disconnect';
+		connectButton.disabled = true;
+		startButton.disabled = false;
+		upButton.disabled = false;
+		downButton.disabled = false;
 		showMessage('LETT connected, have fun!', good)
 	}, 3500)
 
