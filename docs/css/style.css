@@ -143,6 +143,11 @@ input[type="number"].spinner {
     appearance: textfield;
 }
 
+.text-input {
+    outline: none;
+    border: none;
+}
+
 /* W3schools color palettes - Sky Palettes */
 .td-dk {
 	color: white; 
