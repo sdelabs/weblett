@@ -1,9 +1,9 @@
 /* constants.js - contains all (most of) the constants used */
 
 // Keep track of the version
-const WebLETTversion = 261116
+const WebLETTversion = 261130
 
-// Test Type contains two bits: test and subtest, assembled in a syngle 16bit value.
+// Test Type contains two bits: test and subtest, assembled in a single 16bit value.
 const testTypeTensile = 1; // bit 0
 const testTypeCompression = 2; // bit 1
 const testTypeData = 8; // bit 3
@@ -70,7 +70,7 @@ const CMD = {
     STOP:       'C',
 }
 
-// --- Test End Reasons --- (LETT reports a reason number, we translate it to human radable text)
+// --- Test End Reasons --- (LETT reports a reason number, we translate it to human readable text)
 const TEST_END_REASONS = [
     "Undefined", 
     "Finished normally", 
