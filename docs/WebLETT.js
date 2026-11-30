@@ -101,6 +101,7 @@ function relaxClicked() { setControlState(true, true, false, false); }
 function Clicked() { setControlState(true, true, false, true); }
 */
 
+/*
 function sensorClicked(s) {
 	if (s == '100') {
 		sensorType = 100
@@ -112,6 +113,19 @@ function sensorClicked(s) {
 	}
 	console.log('LETTString =' , LETTString)
 	sendToLETT(LETTString)
+}
+*/
+
+function sensorClicked(s) {
+    if (s == 100) {
+        sensorType = 100
+        sendToLETT(CMD.SENSOR + '100\n')
+    }
+    if (s == 500) {
+        sensorType = 500
+        sendToLETT(CMD.SENSOR + '500\n')
+    }
+    console.log('sensor clicked:', sensorType)
 }
 
 function checkTestType() {
@@ -220,6 +234,7 @@ function checkUnsavedData() {
 	}
 }
 
+/*
 function makeStartString() {
 	// speed, force, target position, cycles if applicable.
 	LETTString = "";
@@ -231,6 +246,16 @@ function makeStartString() {
 	LETTString += "I\n";
 	// print this always - errorchecking
 	console.log('LETTString:', LETTString);
+}
+*/
+
+function makeStartString() {
+    return  CMD.TEST_TYPE + (testType + subtestType) +
+            CMD.SPEED     + testSpeed +
+            CMD.FORCE     + testForce +
+            CMD.TARGET    + testTarget +
+            CMD.CYCLES    + testCycles +
+            CMD.START     + '\n'
 }
 
 function showMessage(s, c) {
@@ -296,7 +321,7 @@ function validateTestSettings() {
 }
 
 function startTest() {
-    makeStartString()
+    const LETTString = makeStartString()
     clearData()
     tareForceValue = 0
     tareDisplacementValue = 0
