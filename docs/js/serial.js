@@ -1,1 +1,1 @@
-console.log("serial.js loaded")
+console.info("serial.js loaded")
