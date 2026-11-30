@@ -1,16 +1,17 @@
 var debug = false
 var testEndReason = 0
-const testEndReasons = [
-"Undefined", 
-"Finished normally", 
-"Aborted (GUI)", 
-"Aborted (BUTTON)", 
-"Maximum steps reached", 
-"Timeout", 
-"Specimen Fail", 
-"Force Overload",
-"Ruler Timeout at Start" ];
-
+/* 
+	const TEST_END_REASONS = [
+	"Undefined", 
+	"Finished normally", 
+	"Aborted (GUI)", 
+	"Aborted (BUTTON)", 
+	"Maximum steps reached", 
+	"Timeout", 
+	"Specimen Fail", 
+	"Force Overload",
+	"Ruler Timeout at Start" ];
+*/
 currentLocale = 'nl-NL'
 var dataList = []
 var dataPoint = []
@@ -470,7 +471,7 @@ function assembleMetaData() {
     testData[i++] = sep + sep + "Cycles: " + testCycles
     testData[i++] = ""
     testData[i++] = sep + sep + "Test started: " + testStarted
-    testData[i++] = sep + sep + "Final state: " + testEndReasons[testEndReason]
+    testData[i++] = sep + sep + "Final state: " + TEST_END_REASONS[testEndReason]
     testData[i++] = sep + sep + "Comment: " + freeText.value
     console.debug('testData', testData, 'length', testData.length)
 }
@@ -768,7 +769,7 @@ function processIncoming(line) {
 			console.log(data[i])
 			testRunning = false;
 			testEndReason = parseInt(data[i].split('C')[1]);
-			showMessage('test finished:' + testEndReasons[testEndReason], goodWarning);
+			showMessage('test finished:' + TEST_END_REASONS[testEndReason], goodWarning);
 			upButton.disabled = false;
 			downButton.disabled = false;
 			startButton.innerHTML = "START";
