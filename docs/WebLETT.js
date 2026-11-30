@@ -636,6 +636,7 @@ function clearData(override = false) {
 	clearButton.disabled = true
 	saveButton.disabled = true
 	unsavedData = false
+	showMessage('', neutral)
 	// https://www.geeksforgeeks.org/how-to-change-text-label-orientation-on-x-axis-in-chart-js/
 	// myChart.options.scales.y.title.text='New Label'
 	startButton.style.backgroundColor = '#667292'
