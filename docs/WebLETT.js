@@ -266,19 +266,19 @@ function showMessage(s, c) {
 
 function gripperUp() {
 	showMessage('Gripper Up', goodWarning);
-	sendToLETT('A');
+	sendToLETT(CMD.UP);
 	LETTmoving = true;
 }
 
 function gripperDown() {
 	showMessage('Gripper Down', goodWarning);
-	sendToLETT('B');
+	sendToLETT(CMD.DOWN);
 	LETTmoving = true;
 }
 
 function gripperStop() {
 	showMessage('', neutral);
-	sendToLETT('C');
+	sendToLETT(CMD.STOP);
 	LETTmoving = false;
 }
 
@@ -299,7 +299,7 @@ function stopTest() {
     upButton.disabled = true
     downButton.disabled = true
     startButton.innerHTML = "START"
-	startButton.style.backgroundColor = 'LightRed'
+	// startButton.style.backgroundColor = 'LightRed'
 }
 
 function validateTestSettings() {
@@ -332,7 +332,7 @@ function startTest() {
     // UI updates
     showMessage('test running', goodWarning)
     startButton.innerHTML = "STOP"
-    startButton.style.backgroundColor = 'LightRed'
+    startButton.style.backgroundColor = 'Salmon'
     upButton.disabled = true
     downButton.disabled = true
     document.getElementById('smplLabel').style.visibility = 'visible'
