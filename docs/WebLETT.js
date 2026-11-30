@@ -268,57 +268,62 @@ function toggleDebug() {
 	}
 }
 
+function stopTest() {
+    sendToLETT('C\n')
+    testRunning = false
+    upButton.disabled = true
+    downButton.disabled = true
+    startButton.innerHTML = "START"
+	startButton.style.backgroundColor = 'LightRed'
+}
+
 function startStop() {
 	console.log("start/stop pressed");
 	startButton.style.backgroundColor = 'LightSalmon'
-	if (!testRunning) {
-		startEnabled = true; // the tests will disable if conditions are not met.
-		checkTestType();
-		checkSensorType();
-		if (testType != testTypeData) {
-			checkTestSpeed();
-			checkTestForce();
-			checkTestTarget();
-			checkTestCycles();
+
+	if (testRunning) {
+        stopTest()
+        return
+    }
+ 
+	startEnabled = true; // the tests will disable if conditions are not met.
+	checkTestType();
+	checkSensorType();
+	if (testType != testTypeData) {
+		checkTestSpeed();
+		checkTestForce();
+		checkTestTarget();
+		checkTestCycles();
+	}
+	makeStartString();
+	checkUnsavedData();
+	if (!startEnabled) {
+		//console.log('no start');
+		showMessage(errorMessage, badWarning);
+		return;
+	} else {
+		showMessage('test running', goodWarning);
+		testStarted = Date().toLocaleString()
+		document.getElementById('smplLabel').style.visibility='visible'
+		if (subtestType==subtestTypeCyclic) {
+			document.getElementById('cycLabel').style.visibility='visible'
+			document.getElementById('cycl').style.visibility='visible'
 		}
-		makeStartString();
-		checkUnsavedData();
-		if (!startEnabled) {
-			//console.log('no start');
-			showMessage(errorMessage, badWarning);
-			return;
-		} else {
-			showMessage('test running', goodWarning);
-			testStarted = Date().toLocaleString()
-			document.getElementById('smplLabel').style.visibility='visible'
-			if (subtestType==subtestTypeCyclic) {
-				console.log('**** visible')
-				document.getElementById('cycLabel').style.visibility='visible'
-				document.getElementById('cycl').style.visibility='visible'
-			}
-			clearData()
-			tareForceValue = 0
-			tareDisplacementValue = 0
-			dataPoint = []
-			testRunning = true;
-			//startTime = LETTtime;
-			startButton.innerHTML = "STOP";
-			startButton.style.backgroundColor = 'LightRed'
-			upButton.disabled = true;
-			downButton.disabled = true;
-			//console.log('save cookies')
-			saveParameterCookies()
-			//
-			console.log('LETTString', LETTString);
-			sendToLETT(LETTString);
-		}
-	} else { // test running: stop pressed
-		sendToLETT('C\n');
-		testRunning = false;
+		clearData()
+		tareForceValue = 0
+		tareDisplacementValue = 0
+		dataPoint = []
+		testRunning = true;
+		//startTime = LETTtime;
+		startButton.innerHTML = "STOP";
+		startButton.style.backgroundColor = 'LightRed'
 		upButton.disabled = true;
 		downButton.disabled = true;
-		startButton.innerHTML = "START";
-		startButton.style.backgroundColor = 'LightRed'
+		//console.log('save cookies')
+		saveParameterCookies()
+		//
+		console.log('LETTString', LETTString);
+		sendToLETT(LETTString);
 	}
 }
 
