@@ -557,11 +557,57 @@ function clearData(override = false) {
 	startButton.style.backgroundColor = '#667292'
 }
 
+// If the received data is a (measurement) sample we extract, show and store the data
+function processMeasurementData(token) {
+    const prefix = token[0]
+    
+    if (prefix === MSG.POSITION) {
+        const position = parseFloat(token.slice(1))
+        dataPoint[posPos] = position
+        document.getElementById("pos").innerHTML = (position - tareDisplacementValue).toFixed(2)
+    }
+    if (prefix === MSG.FORCE) {
+        const force = parseFloat(token.slice(1))
+        dataPoint[posFor] = force
+        document.getElementById("frc").innerHTML = (force - tareForceValue).toFixed(2)
+    }
+    if (prefix === MSG.TIME) {
+        const time = parseInt(token.slice(1))
+        dataPoint[posTim] = time
+        if (testRunning) document.getElementById("tim").innerHTML = time
+    }
+    if (prefix === MSG.CYCLE_NUM) {
+        const cycle = parseInt(token.slice(1))
+        dataPoint[posNum] = cycle
+        document.getElementById("cycl").innerHTML = cycle
+    }
+	if (prefix === MSG.RESISTANCE) { // resistance
+		const value = parseFloat(token.slice(1))
+		if (value < 1000) {
+			resistance = value.toFixed(2)
+		} else if (value > 1250000) { // consider this as overflow value
+			resistance = -1
+		} else {
+			resistance = value.toFixed(0)
+		}
+			
+		dataPoint[posRes] = resistance
+		document.getElementById("res").innerHTML=resistance;
+	}
+
+	if (prefix === MSG.TEMPERATURE) { // k-type temperature
+		const temperature = parseFloat(token.slice(1));
+		dataPoint[posTem] = temperature
+		document.getElementById("tmp").innerHTML=temperature;
+	}
+}
+
 function processIncoming(line) {
 	if (debug) console.log('line:', line)
-	document.getElementById("info").style.color = 'darkGrey'
-	document.getElementById("info").innerHTML=line
-	var data = line.split(';')
+	// document.getElementById("info").style.color = 'darkGrey'
+	// document.getElementById("info").innerHTML=line
+	var tokens = line.split(';')
+	var data = tokens; // data is 'old' and will be replaced by tokens
 	for (i = 0; i<data.length; i++) {
 		//console.log(data[i]);
 		/////////////////////////////////////////////////////////////////////////////////
@@ -677,6 +723,7 @@ function processIncoming(line) {
 			if (h &  4) {
 				document.getElementById("4pts").innerHTML="4Point";
 				document.getElementById("resLabel").style.visibility='visible'
+				resRadio.disabled = false // implicit reference to html, 
 			}
 			if (h & 16) {
 				document.getElementById("ktype").innerHTML="K-Type";
