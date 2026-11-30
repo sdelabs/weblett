@@ -559,6 +559,7 @@ function clearData(override = false) {
 
 // If the received data is a (measurement) sample we extract, show and store the data
 function processMeasurementData(token) {
+	console.info('process Measurement Data:', token)
     const prefix = token[0]
     
     if (prefix === MSG.POSITION) {
@@ -602,6 +603,38 @@ function processMeasurementData(token) {
 	}
 }
 
+// Received token is LETT device (configuration) information
+function processDeviceInfo(token) {
+	console.info('process Device Info:', token)
+	const prefix = token[0]
+
+    if (prefix === MSG.SW_VERSION) {
+        const version = token.slice(1)
+        document.getElementById('swver').innerText = '&nbsp;V' + version
+        LETTSoftwareVersion = version
+    }
+
+    if (prefix === MSG.LETT_NUM) {
+        const lettNumber = parseInt(token.slice(1))
+        document.getElementById("num").innerHTML = "LETT " + lettNumber
+        LETTnumber = lettNumber
+    }
+
+    if (prefix === MSG.HW_CONFIG) {
+        const config = parseInt(token.slice(1))
+        if (config & 1)  { sensorType = 100; document.getElementById("sensor100").checked = true }
+        if (config & 2)  { sensorType = 500; document.getElementById("sensor500").checked = true }
+		if (config & HW_CONFIG.FOUR_POINT) { 
+	        document.getElementById("4pts").innerHTML = "4Point"
+	        document.getElementById("resLabel").style.visibility = 'visible'
+	        resRadio.disabled = false
+	    }
+	    if (config & HW_CONFIG.K_TYPE) { 
+	        document.getElementById("ktype").innerHTML = "K-Type"
+	        document.getElementById("tmpLabel").style.visibility = 'visible'
+	    } 
+	}
+}
 function processIncoming(line) {
 	if (debug) console.log('line:', line)
 	// incoming is mostly confusing users. it's gone from the gui.
@@ -612,7 +645,7 @@ function processIncoming(line) {
 	var tokens = line.split(';')
 	tokens.forEach(token => {
         if (MEASUREMENT_PREFIXES.has(token[0])) processMeasurementData(token)
-        // if (DEVICE_INFO_PREFIXES.has(token[0]))  processDeviceInfo(token)
+        if (DEVICE_INFO_PREFIXES.has(token[0])) processDeviceInfo(token)
         // if (token[0] === MSG.TEST_END)            processTestEnd(token)
     })
    
@@ -687,6 +720,7 @@ function processIncoming(line) {
 		// presence of ADC and/or K-Type temperature sensor
 		//if (data[i].startsWith('V')) { // LETT number
 		if (data[i].indexOf('V') != -1) { // LETT number (OBSOLETE - OLD PROTOCOL VERSION)
+			console.warn('*** old protocol data: ', data[i]);
 			if(debug) console.log('V', data[i].split('V')[1]);
 			n = parseInt(data[i].split('V')[1]);
 			document.getElementById("num").innerHTML="LETT " + n;
@@ -694,6 +728,7 @@ function processIncoming(line) {
 
 		// configuration info (
 		if (data[i].startsWith('L')) { // Loadcell / Sensor installed (OBSOLETE - OLD PROTOCOL VERSION)
+			console.warn('*** old protocol data: ', data[i]);
 			s = parseInt(data[i].split('L')[1]);
 			if (s==1) {
 				sensorType = 100;
@@ -705,6 +740,7 @@ function processIncoming(line) {
 			}
 		}
 
+	   /*
 		if (data[i].startsWith('W')) { // Versionstring new style
 			v = data[i].split('W')[1].substr(0);
 			document.getElementById('swver').innerText = ' V' + v
@@ -743,7 +779,8 @@ function processIncoming(line) {
 				document.getElementById("tmpLabel").style.visibility='visible'
 			}
 		}
-
+	   */
+		
 		if (data[i].startsWith('C')) { // End of test
 			console.log(data[i])
 			testRunning = false;
