@@ -32,7 +32,7 @@ let debug = false
 let samples = 0
 let dataList = []
 let dataPoint = []
-let testData = []
+// let testData = []
 let tareForceValue = 0
 let tareDisplacementValue = 0
 
