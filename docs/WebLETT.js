@@ -36,20 +36,20 @@ toggleLocale.addEventListener('click', () => {
 
 speedInput.oninput = function() {
     testSpeed = parseInt(this.value)
-    speedText.innerText = testSpeed
+    // speedText.innerText = testSpeed
 }
 
 targetInput.oninput = function() {
     testTarget = parseInt(this.value)
-    targetText.innerText = testTarget
+    // targetText.innerText = testTarget
 }
 
 forceInput.oninput = function() {
     testForce = parseInt(this.value)
-    forceText.innerText = testForce
+    // forceText.innerText = testForce
 }
 
-cyclesSpinner.oninput = function() {
+cyclesInput.oninput = function() {
 	testCycles = parseInt(this.value)
 	// console.log(this.value, cyclesList[testCyclesIndex])
 	// cyclesText.innerText = cyclesList[testCyclesIndex]
