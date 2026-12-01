@@ -14,12 +14,14 @@ let LETTtime = -1
 let LETTmoving = false
 
 // --- Testconfiguration
+let sensorType
 let testType = 0
 let subtestType = 0
 let testTypeText = ""
-let testSpeed = -1, testForce = -1, testTarget = -1, testCycles = -1
-let testSpeedIndex = -1 //, testCyclesIndex = -1
-let sensorType
+let testSpeed
+let testForce
+let testTarget
+let testCycles
 
 // --- State indicators
 let testRunning = false
