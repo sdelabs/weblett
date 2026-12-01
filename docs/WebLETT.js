@@ -286,31 +286,31 @@ function getFilename(defaultName, extension) {
 }
 
 function assembleMetaData() {
-    // const sep = ","
 	const sep = (currentLocale === 'nl-NL') ? ';' : ','
     let i = 0
-    testData = []
-    testData[i++] = ""
-    testData[i++] = sep + sep + "LETT number:" + LETTnumber
-    testData[i++] = sep + sep + "SW Version " + LETTSoftwareVersion
-    testData[i++] = ""
-    testData[i++] = sep + sep + "Test parameters"
-    testData[i++] = sep + sep + "Sensor: " + sensorType + "kg"
-    testData[i++] = sep + sep + "Test type: " + testTypeText
-    testData[i++] = sep + sep + "Speed: " + testSpeed
-    testData[i++] = sep + sep + "Force limit: " + testForce
-    testData[i++] = sep + sep + "Displacement: " + testTarget
-    testData[i++] = sep + sep + "Cycles: " + testCycles
-    testData[i++] = ""
-    testData[i++] = sep + sep + "Test started: " + testStarted
-    testData[i++] = sep + sep + "Final state: " + TEST_END_REASONS[testEndReason]
-    testData[i++] = sep + sep + "Comment: " + freeText.value
-    console.debug('testData', testData, 'length', testData.length)
+    meta = []
+    meta[i++] = ""
+    meta[i++] = sep + sep + "LETT number:" + LETTnumber
+    meta[i++] = sep + sep + "SW Version " + LETTSoftwareVersion
+    meta[i++] = ""
+    meta[i++] = sep + sep + "Test parameters"
+    meta[i++] = sep + sep + "Sensor: " + sensorType + "kg"
+    meta[i++] = sep + sep + "Test type: " + testTypeText
+    meta[i++] = sep + sep + "Speed: " + testSpeed
+    meta[i++] = sep + sep + "Force limit: " + testForce
+    meta[i++] = sep + sep + "Displacement: " + testTarget
+    meta[i++] = sep + sep + "Cycles: " + testCycles
+    meta[i++] = ""
+    meta[i++] = sep + sep + "Test started: " + testStarted
+    meta[i++] = sep + sep + "Final state: " + TEST_END_REASONS[testEndReason]
+    meta[i++] = sep + sep + "Comment: " + freeText.value
+    console.debug('meta', meta, 'length', meta.length)
+	return meta
 }
 
 // <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 function saveData() {
-	assembleMetaData()
+	const metaData = assembleMetaData()
     // 1. Vraag de bestandsnaam op (pas extensie standaard aan naar .xlsx)
 	const filename = getFilename("LETTdata", ".xlsx")
 	if (!filename) return
@@ -329,8 +329,19 @@ function saveData() {
     ]);
 
     // 3. Data 
-    var testDataLinecount = 0;
-    
+    // var testDataLinecount = 0;
+
+	dataList.forEach(function(data, index) {
+	    var rowValues = Object.values(data)
+	    if (index < metaData.length) { // if there is still metaData available
+	        const sep = (currentLocale === 'nl-NL') ? ';' : ','
+	        var metaCells = metaData[index].split(sep).map(cell => cell === "" ? null : cell)
+	        rowValues = rowValues.concat(metaCells)
+	    }
+	    rows.push(rowValues)
+	})
+		
+	/* 	
     dataList.forEach(function(data) {
         // Haal de numerieke/ruwe waarden uit het data object
         var rowValues = Object.values(data);
@@ -354,7 +365,8 @@ function saveData() {
 
         rows.push(rowValues);
     });
-
+	*/
+	
     // 4. Maak het Excel werkblad en werkmap aan via SheetJS
     var worksheet = XLSX.utils.aoa_to_sheet(rows);
     var workbook = XLSX.utils.book_new();
@@ -371,10 +383,10 @@ function saveData() {
     }
     unsavedData = false;
 	// Also save XLSX data
-	saveDataCSV(filename.split(".")[0]+'.csv')
+	// saveDataCSV(filename.split(".")[0]+'.csv')
 }
 
-// Obsolete?? (unless one doesn't want excel format)
+/* Obsolete (unless one doesn't want excel format)
 function saveDataCSV(filename) {
   if (debug) console.info('SaveDataCVS ', filename)
   // Metadata bevat de meetparameters
@@ -425,6 +437,7 @@ function saveDataCSV(filename) {
 	  //unsavedData = false
   }
 }
+*/
 
 function clearData(override = false) {
 	if (override) {
@@ -450,15 +463,6 @@ function clearData(override = false) {
 	// https://www.geeksforgeeks.org/how-to-change-text-label-orientation-on-x-axis-in-chart-js/
 	// myChart.options.scales.y.title.text='New Label'
 	startButton.style.backgroundColor = '#667292'
-}
-
-function plotData(p) {
-	if (debug) console.log('plotData', p);
-	myChart.config.data.datasets[0].data.push({x: p[posPos], y:p[posFor]}) // Displacement vs Force
-	myChart.config.data.datasets[1].data.push({x: p[posTim], y:p[posFor]}) // Time vs Force
-	myChart.config.data.datasets[2].data.push({x: p[posPos], y:p[posRes]}) // Displacement vs Resistance
-	myChart.config.data.datasets[3].data.push({x: p[posTim], y:p[posRes]}) // Time vs Resistance
-	myChart.update()	
 }
 
 if (debug) console.log('eventlistener beforeunload')
