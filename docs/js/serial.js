@@ -1,6 +1,6 @@
 // Serial stuff
-var lineBuffer = '';
 async function getReader() {
+	var lineBuffer = '';
 	//console.log('getReader');
 	port = await navigator.serial.requestPort({});
 	await port.open({ baudRate: 38400 });
