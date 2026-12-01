@@ -27,7 +27,16 @@ function processMeasurementData(token) {
     }
 	if (prefix === MSG.RESISTANCE) { // resistance
 		const value = parseFloat(token.slice(1))
-		let resistance
+		const resistance = value > 1250000 ? -1 : value
+		dataPoint[posRes] = resistance
+
+		// format display value to prevent many decimals
+    	const displayValue = resistance === -1 ? '-1' 
+        	: value < 1000 ? resistance.toFixed(2) 
+        	: resistance.toFixed(0)
+    	document.getElementById("res").innerHTML = displayValue
+
+		/* inconsistent behaviour in excel / csv output (-1 is interpreted as String) 
 		if (value < 1000) {
 			resistance = value.toFixed(2)
 		} else if (value > 1250000) { // consider this as overflow value
@@ -35,8 +44,8 @@ function processMeasurementData(token) {
 		} else {
 			resistance = value.toFixed(0)
 		}
-			
-		dataPoint[posRes] = resistance
+		*/
+		
 		document.getElementById("res").innerHTML=resistance;
 	}
 
