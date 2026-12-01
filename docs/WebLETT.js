@@ -1,23 +1,5 @@
-/* 
-	const TEST_END_REASONS = [
-	"Undefined", 
-	"Finished normally", 
-	"Aborted (GUI)", 
-	"Aborted (BUTTON)", 
-	"Maximum steps reached", 
-	"Timeout", 
-	"Specimen Fail", 
-	"Force Overload",
-	"Ruler Timeout at Start" ];
-currentLocale = 'nl-NL'
-var dataList = []
-var dataPoint = []
-var testData = []
-*/
-
 // Give speedslider a non-linear behaviour. 
 const speedList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150, 160, 175, 180, 200, 220, 240, 250]
-// console.log(speedList.length)
 
 speedSlider.oninput = function() {
 	testSpeedIndex = parseInt(this.value)
@@ -80,40 +62,6 @@ function updateParams(modeName) {
     forceText.style.opacity  = p.force  ? "1" : "0.3";
     // cyclesText.style.opacity = p.cycles ? "1" : "0.3";
 }
-
-/*
-function setControlState(speed, target, force, cycles) {
-	console.log('setControlState', speed, target, force, cycles);
-    speedSlider.disabled = !speed;
-    speedText.style.opacity = speed ? 1 : 0.3;
-    targetSlider.disabled = !target;
-    targetText.style.opacity = target ? 1 : 0.3;
-    forceSlider.disabled = !force;
-    forceText.style.color = force ? "black" : "lightgrey";
-    cyclesSpinner.disabled = !cycles;
-	cyclesText.style.color = cycles ? "black" : "lightgrey";    
-}
-// parameters: (enable the) speedSlider, targetSlider, forceSlider, cyclesSpinner
-function failClicked()  { setControlState(true, false, false, false); }
-function creepClicked() { setControlState(true, false, true, false); }
-function relaxClicked() { setControlState(true, true, false, false); }
-function Clicked() { setControlState(true, true, false, true); }
-*/
-
-/*
-function sensorClicked(s) {
-	if (s == '100') {
-		sensorType = 100
-		LETTString = 'L100\n'
-	}
-	if (s == '500') {
-		sensorType = 500
-		LETTString = 'L500\n'
-	}
-	console.log('LETTString =' , LETTString)
-	sendToLETT(LETTString)
-}
-*/
 
 function sensorClicked(s) {
     if (s == 100) {
@@ -233,21 +181,6 @@ function checkUnsavedData() {
 	}
 }
 
-/*
-function makeStartString() {
-	// speed, force, target position, cycles if applicable.
-	LETTString = "";
-	LETTString += "T" + (testType+subtestType).toString();
-	LETTString += "S" + testSpeed.toString();
-	LETTString += "F" + testForce.toString();
-	LETTString += "G" + testTarget.toString();
-	LETTString += "N" + testCycles.toString();
-	LETTString += "I\n";
-	// print this always - errorchecking
-	console.log('LETTString:', LETTString);
-}
-*/
-
 function makeStartString() {
     return  CMD.TEST_TYPE + (testType + subtestType) +
             CMD.SPEED     + testSpeed +
@@ -262,26 +195,6 @@ function showMessage(s, c) {
 	statusText.style.backgroundColor = c;
 	statusText.innerText = s;
 }
-
-/*
-function gripperUp() {
-	showMessage('Gripper Up', goodWarning);
-	sendToLETT(CMD.UP);
-	LETTmoving = true;
-}
-
-function gripperDown() {
-	showMessage('Gripper Down', goodWarning);
-	sendToLETT(CMD.DOWN);
-	LETTmoving = true;
-}
-
-function gripperStop() {
-	showMessage('', neutral);
-	sendToLETT(CMD.STOP);
-	LETTmoving = false;
-}
-*/
 
 function toggleDebug() {
 	debug = !debug
@@ -356,55 +269,7 @@ function startStop() {
         stopTest()
         return
     }
-
-	if (validateTestSettings()) startTest()
-	
-	// Moves to validateTestSettings
-   /* 
-	startEnabled = true; // the tests will disable if conditions are not met.
-	checkTestType();
-	checkSensorType();
-	if (testType != testTypeData) {
-		checkTestSpeed();
-		checkTestForce();
-		checkTestTarget();
-		checkTestCycles();
-	}
-   */
-
-    // Goes to startTest()
-   /*
-	makeStartString();
-	checkUnsavedData(); // in validateTestSettings() 
-	if (!startEnabled) {
-		//console.log('no start');
-		showMessage(errorMessage, badWarning);
-		return;
-	} else {
-		showMessage('test running', goodWarning);
-		testStarted = Date().toLocaleString()
-		document.getElementById('smplLabel').style.visibility='visible'
-		if (subtestType==subtestTypeCyclic) {
-			document.getElementById('cycLabel').style.visibility='visible'
-			document.getElementById('cycl').style.visibility='visible'
-		}
-		clearData()
-		tareForceValue = 0
-		tareDisplacementValue = 0
-		dataPoint = []
-		testRunning = true;
-		//startTime = LETTtime;
-		startButton.innerHTML = "STOP";
-		startButton.style.backgroundColor = 'LightRed'
-		upButton.disabled = true;
-		downButton.disabled = true;
-		//console.log('save cookies')
-		saveParameterCookies()
-		//
-		console.log('LETTString', LETTString);
-		sendToLETT(LETTString);
-	}
-   */
+	if (validateTestSettings()) startTest()	
 }
 
 function addDataPoint(dp) {
@@ -419,26 +284,6 @@ function getFilename(defaultName, extension) {
     }
     return filename
 }
-
-/*
-function tareDisplacement() {
-	if (tareDisplacementValue == 0) {
-		tareDisplacementValue = dataPoint[posPos]
-	} else {
-		tareDisplacementValue = 0
-	}
-	if (debug) console.log('tare Displacement ', tareDisplacementValue)
-}
-
-function tareForce() {
-	if (tareForceValue == 0) {
-		tareForceValue = dataPoint[posFor]
-	} else {
-		tareForceValue = 0
-	}
-	if (debug) console.log('tare Force ', tareForceValue)
-}
-*/
 
 function assembleMetaData() {
     // const sep = ","
@@ -466,21 +311,14 @@ function assembleMetaData() {
 // <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 function saveData() {
 	assembleMetaData()
+    // 1. Vraag de bestandsnaam op (pas extensie standaard aan naar .xlsx)
 	const filename = getFilename("LETTdata", ".xlsx")
 	if (!filename) return
-    // 1. Vraag de bestandsnaam op (pas extensie standaard aan naar .xlsx)
-    //var filename = prompt("Please enter a filename", "LETTdata.xlsx");
-    //if (!filename) return; // Geannuleerd door gebruiker
 
-    // Zorg ervoor dat het bestand eindigt op .xlsx
-    //if (!filename.toLowerCase().endsWith('.xlsx')) {
-    //    filename += '.xlsx';
-    //}
-
-    // 2. Bouw de rijen op als een Array van Arrays (aoa)
+	// 2. Bouw de rijen op als een Array van Arrays (aoa)
     var rows = [];
 
-    // Kolomkopteksten toevoegen
+    // Headertext
     rows.push([
         "Time [ms]", 
         "Extension [mm]", 
@@ -490,7 +328,7 @@ function saveData() {
 		"Cycles"
     ]);
 
-    // 3. Data toevoegen
+    // 3. Data 
     var testDataLinecount = 0;
     
     dataList.forEach(function(data) {
@@ -532,28 +370,17 @@ function saveData() {
         startButton.style.backgroundColor = '#667292';
     }
     unsavedData = false;
-	// Testing purpose, also save XLSX data
+	// Also save XLSX data
 	saveDataCSV(filename.split(".")[0]+'.csv')
 }
 
-/*
-### Belangrijkste veranderingen & voordelen:
-
-1. **Geen `toLocaleString` meer:** Laat de nummers in `dataList` gewoon `numbers` blijven (`12.34`). SheetJS slaat ze op als echte getallen in het `.xlsx`-formaat. Excel toont ze bij de gebruiker automatisch met het juiste scheidingsteken (komma in NL, punt in US).
-2. **Geen handmatige links/Blobs meer:** `XLSX.writeFile(workbook, filename)` vervangt al je code rondom `new Blob()`, `URL.createObjectURL` en `navigator.msSaveOrOpenBlob`. SheetJS regelt het opslaan voor alle browsers (ook IE/Edge).
-3. **Metadata netjes in kolommen:** `testData` bevatte string-constructies met `;`. Door `.split(";")` toe te passen, worden deze eigenschappen in losse kolommen (naast je metingen) geplaatst in plaats van dat ze als één lange tekststring op elkaar geplakt worden.
-*/
-
+// Obsolete?? (unless one doesn't want excel format)
 function saveDataCSV(filename) {
-if (debug) console.info('SaveDataCVS ', filename)
+  if (debug) console.info('SaveDataCVS ', filename)
   // Metadata bevat de meetparameters
   assembleMetaData()
-  // const filename = getFilename("LETTdata", ".csv")
-  
-  if (!filename) return
 
-  // Prompt the user for a filename
-  //var filename = prompt("Please enter a filename", "dataset.csv");
+  if (!filename) return // should never happen, filename is set in savedata
 
   // Prepare the CSV content
   var csvContent = "Time [ms];Extension [mm];Force [N];Resistance [Ohm];Temperature [°C]\n";
@@ -581,10 +408,7 @@ if (debug) console.info('SaveDataCVS ', filename)
   var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
 
   // Check if the browser supports the 'msSaveOrOpenBlob' method (for IE)
-  // if (navigator.msSaveOrOpenBlob) {
-  //	navigator.msSaveOrOpenBlob(blob, filename);
-  // } else {
-	// Create a temporary link element
+ 	// Create a temporary link element
 	var link = document.createElement("a");
 	if (link.download !== undefined) {
 	  // Set the download attribute and the object URL to the link
@@ -598,10 +422,8 @@ if (debug) console.info('SaveDataCVS ', filename)
 	  document.body.removeChild(link);
 
 	  startButton.style.backgroundColor = '#667292'
-	  unsavedData = false
-
-	}
-  // }
+	  //unsavedData = false
+  }
 }
 
 function clearData(override = false) {
@@ -629,138 +451,6 @@ function clearData(override = false) {
 	// myChart.options.scales.y.title.text='New Label'
 	startButton.style.backgroundColor = '#667292'
 }
-
-/*
-// If the received data is a (measurement) sample we extract, show and store the data
-function processMeasurementData(token) {
-	if (debug) console.info('process Measurement Data:', token)
-    const prefix = token[0]
-    
-    if (prefix === MSG.POSITION) {
-        const position = parseFloat(token.slice(1))
-        dataPoint[posPos] = position
-        document.getElementById("pos").innerHTML = (position - tareDisplacementValue).toFixed(2)
-    }
-    if (prefix === MSG.FORCE) {
-        const force = parseFloat(token.slice(1))
-        dataPoint[posFor] = force
-        document.getElementById("frc").innerHTML = (force - tareForceValue).toFixed(2)
-    }
-    if (prefix === MSG.TIME) {
-        const time = parseInt(token.slice(1))
-        dataPoint[posTim] = time
-        if (testRunning) document.getElementById("tim").innerHTML = time
-    }
-    if (prefix === MSG.CYCLE_NUM) {
-        const cycle = parseInt(token.slice(1))
-        dataPoint[posNum] = cycle
-        document.getElementById("cycl").innerHTML = cycle
-    }
-	if (prefix === MSG.RESISTANCE) { // resistance
-		const value = parseFloat(token.slice(1))
-		let resistance
-		if (value < 1000) {
-			resistance = value.toFixed(2)
-		} else if (value > 1250000) { // consider this as overflow value
-			resistance = -1
-		} else {
-			resistance = value.toFixed(0)
-		}
-			
-		dataPoint[posRes] = resistance
-		document.getElementById("res").innerHTML=resistance;
-	}
-
-	if (prefix === MSG.TEMPERATURE) { // k-type temperature
-		const temperature = parseFloat(token.slice(1));
-		dataPoint[posTem] = temperature
-		document.getElementById("tmp").innerHTML=temperature;
-	}
-}
-
-// Received token is LETT device (configuration) information
-function processDeviceInfo(token) {
-	if (debug) console.info('process Device Info:', token)
-	const prefix = token[0]
-
-    if (prefix === MSG.SW_VERSION) {
-        const version = token.slice(1)
-        document.getElementById('swver').innerText = ' V' + version
-        LETTSoftwareVersion = version
-    }
-
-    if (prefix === MSG.LETT_NUM) {
-        const lettNumber = parseInt(token.slice(1))
-        document.getElementById("num").innerHTML = "LETT " + lettNumber
-        LETTnumber = lettNumber
-    }
-
-    if (prefix === MSG.HW_CONFIG) {
-        const config = parseInt(token.slice(1))
-        if (config & HW_BITS.SENSOR_100)  { sensorType = 100; document.getElementById("sensor100").checked = true }
-        if (config & HW_BITS.SENSOR_500)  { sensorType = 500; document.getElementById("sensor500").checked = true }
-		if (config & HW_BITS.FOUR_POINT) { 
-	        document.getElementById("4pts").innerHTML = "4Point"
-	        document.getElementById("resLabel").style.visibility = 'visible'
-	        resRadio.disabled = false
-	    }
-	    if (config & HW_BITS.K_TYPE) { 
-	        document.getElementById("ktype").innerHTML = "K-Type"
-	        document.getElementById("tmpLabel").style.visibility = 'visible'
-	    } 
-	}
-}
-
-function processTestEnd(token) {
-    testRunning = false
-    testEndReason = parseInt(token.slice(1))
-    showMessage('test finished: ' + TEST_END_REASONS[testEndReason], goodWarning)
-    upButton.disabled = false
-    downButton.disabled = false
-    startButton.innerHTML = "START"
-    startButton.style.backgroundColor = '#667292'
-    saveButton.disabled = false
-    clearButton.disabled = false
-}
-
-function processIncoming(line) {
-	if (debug) console.log('line:', line)
-	// incoming is mostly confusing users. it's gone from the gui.
-	// document.getElementById("info").style.color = 'darkGrey'
-	// document.getElementById("info").innerHTML=line
-
-	// the new, cleaner processIncoming...
-	var tokens = line.split(';')
-	tokens.forEach(token => {
-        if (MEASUREMENT_PREFIXES.has(token[0])) processMeasurementData(token)
-        if (DEVICE_INFO_PREFIXES.has(token[0])) processDeviceInfo(token)
-        if (token[0] === MSG.TEST_END)          processTestEnd(token)
-    })
-   
-	
-	// TODO: remove this after all LETTs have been verified having new firmware
-    tokens.forEach(token => {
-        if (token.indexOf('V') != -1) {
-            console.warn('*** old protocol data: ', token)
-            document.getElementById("num").innerHTML = "LETT " + parseInt(token.split('V')[1])
-        }
-        if (token.startsWith('L')) {
-            console.warn('*** old protocol data: ', token)
-            const s = parseInt(token.split('L')[1])
-            if (s == 1) { sensorType = 100; document.getElementById("sensor100").checked = true }
-            if (s == 5) { sensorType = 500; document.getElementById("sensor500").checked = true }
-        }
-    })
-			
-	if (testRunning) {
-		// showData()
-		unsavedData = true
-		addDataPoint(dataPoint) // add record to testData
-		plotData(dataPoint)	// update plot.
-		// myChart.update() // now in plotData
-	}
-}
-*/
 
 function plotData(p) {
 	if (debug) console.log('plotData', p);
