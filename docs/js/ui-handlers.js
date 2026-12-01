@@ -1,7 +1,25 @@
-/* UI-Handlers (De Luisteraar)
-*  Dit bestand koppelt de HTML aan de logica. Het reageert op de gebruiker.
-*  Functies: `rbAxisClicked()`, `sensorClicked()`, `onSliderChange()`.
-*  Logica: Hier lees je `.checked` of `.value` uit van de DOM en roep je functies aan in `chart-logic.js`.
-*  (To be filled later)
-*/
+// UI-Handlers (User interaction)
+
+// Tare functions: set current value as zero reference point, click again to remove the offset
+// Used in manual operation (automatic tests will tare the values automatically
+function tareDisplacement() {
+	if (tareDisplacementValue == 0) {
+		tareDisplacementValue = dataPoint[posPos]
+	} else {
+		tareDisplacementValue = 0
+	}
+	if (debug) console.log('tare Displacement ', tareDisplacementValue)
+}
+
+function tareForce() {
+	if (tareForceValue == 0) {
+		tareForceValue = dataPoint[posFor]
+	} else {
+		tareForceValue = 0
+	}
+	if (debug) console.log('tare Force ', tareForceValue)
+}
+
+
+
 console.info('UI-Handlers loaded')
