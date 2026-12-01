@@ -1,5 +1,3 @@
-var debug = false
-var testEndReason = 0
 /* 
 	const TEST_END_REASONS = [
 	"Undefined", 
