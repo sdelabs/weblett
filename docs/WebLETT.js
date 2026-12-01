@@ -1,31 +1,6 @@
-/* Obsolete, replaced by spinners
-// Give speedslider a non-linear behaviour. 
-const speedList = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 15, 16, 18, 20, 22, 25, 30, 35, 40, 45, 50, 60, 70, 75, 80, 90, 100, 110, 120, 125, 130, 140, 150, 160, 175, 180, 200, 220, 240, 250]
-
-speedSlider.oninput = function() {
-	testSpeedIndex = parseInt(this.value)
-	// console.log(this.value, speedList[testSpeedIndex])
-	speedText.innerText = speedList[testSpeedIndex]
-	testSpeed  = speedList[testSpeedIndex]
-}
-
-targetSlider.addEventListener('input', (event) => {
-	//console.log('target event', event.target.value)
-	testTarget = parseInt(event.target.value)
-	targetText.innerText = testTarget
-});		
-
-forceSlider.addEventListener('input', (event) => {
-	//console.log('force event', event.target.value)
-	testForce = Math.floor(10 ** (parseInt(event.target.value)/100))
-	forceText.innerText = testForce
-});		
-*/
-
 // Toggle the locale for data saving
 // nl-NL is for Dutch installs of Excel (not neccesaraly Dutch Language !)
 // en-US is for non Dutch
-// let isDutch = true;
 const toggleLocale = document.getElementById('toggle-locale');
 toggleLocale.addEventListener('click', () => {
     // 1. Draai de status om
@@ -36,24 +11,18 @@ toggleLocale.addEventListener('click', () => {
 
 speedInput.oninput = function() {
     testSpeed = parseInt(this.value)
-    // speedText.innerText = testSpeed
 }
 
 targetInput.oninput = function() {
     testTarget = parseInt(this.value)
-    // targetText.innerText = testTarget
 }
 
 forceInput.oninput = function() {
     testForce = parseInt(this.value)
-    // forceText.innerText = testForce
 }
 
 cyclesInput.oninput = function() {
 	testCycles = parseInt(this.value)
-	// console.log(this.value, cyclesList[testCyclesIndex])
-	// cyclesText.innerText = cyclesList[testCyclesIndex]
-	// testCycles = cyclesList[testCyclesIndex]
 }
 
 // A cleaner solution for setting the sliders. 
@@ -157,7 +126,7 @@ function checkTestSpeed() {
 
 function checkTestForce() {
 	// console.log('force', testForce);
-	var maxForce = -1; 
+	let maxForce = -1; 
 	if (subtestType != subtestTypeCreep) return;
 	if (sensorType == 100) maxForce = 1000;
 	if (sensorType == 500) maxForce = 5000;
@@ -328,31 +297,6 @@ function assembleMetaData() {
     return meta
 }
 
-/*
-function OLDassembleMetaData() { // obsolete, replaced by 'cleaner' code.
-	const sep = (currentLocale === 'nl-NL') ? ';' : ','
-    let i = 0
-    meta = []
-    meta[i++] = ""
-    meta[i++] = sep + sep + "LETT number:" + LETTnumber
-    meta[i++] = sep + sep + "SW Version " + LETTSoftwareVersion
-    meta[i++] = ""
-    meta[i++] = sep + sep + "Test parameters"
-    meta[i++] = sep + sep + "Sensor: " + sensorType + "kg"
-    meta[i++] = sep + sep + "Test type: " + testTypeText
-    meta[i++] = sep + sep + "Speed: " + testSpeed
-    meta[i++] = sep + sep + "Force limit: " + testForce
-    meta[i++] = sep + sep + "Displacement: " + testTarget
-    meta[i++] = sep + sep + "Cycles: " + testCycles
-    meta[i++] = ""
-    meta[i++] = sep + sep + "Test started: " + testStarted
-    meta[i++] = sep + sep + "Final state: " + TEST_END_REASONS[testEndReason]
-    meta[i++] = sep + sep + "Comment: " + freeText.value
-    console.debug('meta', meta, 'length', meta.length)
-	return meta
-}
-*/
-// <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 function saveData() {
 	const metaData = assembleMetaData()
     // 1. Vraag de bestandsnaam op (pas extensie standaard aan naar .xlsx)
@@ -385,32 +329,6 @@ function saveData() {
 	    rows.push(rowValues)
 	})
 		
-	/* 	
-    dataList.forEach(function(data) {
-        // Haal de numerieke/ruwe waarden uit het data object
-        var rowValues = Object.values(data);
-
-        // Als er nog metadata-regels zijn uit testData, voeg deze toe in de kolommen erachter
-        if (testDataLinecount < testData.length) {
-            var metaText = testData[testDataLinecount] || "";
-            
-            // testData bevat oorspronkelijk puntkomma's als pseudo-kolommen (;;),
-            // dus die splitsen we netjes over losse Excel-cellen:
-            // var metaCells = metaText.split(";"); 
-			// Be sure empty cells are empty and don't contain an empty string
-			// Longer text will be cut of otherwise.
-			const sep = (currentLocale === 'nl-NL') ? ';' : ','
-			var metaCells = metaText.split(sep).map(cell => cell === "" ? null : cell);
-            
-            // Combineer de datakolommen met de metadata-kolommen
-            rowValues = rowValues.concat(metaCells);
-            testDataLinecount++;
-        }
-
-        rows.push(rowValues);
-    });
-	*/
-	
     // 4. Maak het Excel werkblad en werkmap aan via SheetJS
     var worksheet = XLSX.utils.aoa_to_sheet(rows);
     var workbook = XLSX.utils.book_new();
