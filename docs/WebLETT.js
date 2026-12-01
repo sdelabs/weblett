@@ -286,6 +286,33 @@ function getFilename(defaultName, extension) {
 }
 
 function assembleMetaData() {
+    const sep = (currentLocale === 'nl-NL') ? ';' : ','
+    const cell = (text) => sep + sep + text  // helper: tekst in derde kolom
+
+    const meta = [
+        "",
+        cell("LETT number: "   + LETTnumber),
+        cell("SW Version: "    + LETTSoftwareVersion),
+        "",
+        cell("Test parameters"),
+        cell("Sensor: "        + sensorType + "kg"),
+        cell("Test type: "     + testTypeText),
+        cell("Speed: "         + testSpeed),
+        cell("Force limit: "   + testForce),
+        cell("Displacement: "  + testTarget),
+        cell("Cycles: "        + testCycles),
+        "",
+        cell("Test started: "  + testStarted),
+        cell("Final state: "   + TEST_END_REASONS[testEndReason]),
+        cell("Comment: "       + freeText.value)
+    ]
+
+    console.debug('meta', meta, 'length', meta.length)
+    return meta
+}
+
+/*
+function OLDassembleMetaData() { // obsolete, replaced by 'cleaner' code.
 	const sep = (currentLocale === 'nl-NL') ? ';' : ','
     let i = 0
     meta = []
@@ -307,7 +334,7 @@ function assembleMetaData() {
     console.debug('meta', meta, 'length', meta.length)
 	return meta
 }
-
+*/
 // <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 function saveData() {
 	const metaData = assembleMetaData()
