@@ -45,7 +45,7 @@ function getParameterCookies() {
 	testCycles = getCookie("LETTcycles")
 	if (testCycles == "") testCycles = 8
 	if (debug) console.log('cycles', testCycles)
-	cyclesSpinner.value = testCycles
+	cyclesInput.value = testCycles
 	// cyclesText.innerText = testCycles
 }
 
