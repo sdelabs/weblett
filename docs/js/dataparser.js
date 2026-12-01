@@ -149,3 +149,4 @@ function processIncoming(line) {
 	}
 }
 
+console.info('dataparser.js loaded')
