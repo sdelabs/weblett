@@ -32,6 +32,21 @@ toggleLocale.addEventListener('click', () => {
 	toggleLocale.textContent = (currentLocale === 'nl-NL') ? 'data (NL)' : 'data (US)';
 });
 
+speedInput.oninput = function() {
+    testSpeed = parseInt(this.value)
+    speedText.innerText = testSpeed
+}
+
+targetInput.oninput = function() {
+    testTarget = parseInt(this.value)
+    targetText.innerText = testTarget
+}
+
+forceInput.oninput = function() {
+    testForce = parseInt(this.value)
+    forceText.innerText = testForce
+}
+
 cyclesSpinner.oninput = function() {
 	testCycles = parseInt(this.value)
 	// console.log(this.value, cyclesList[testCyclesIndex])
