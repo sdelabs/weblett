@@ -1,6 +1,12 @@
 /* state.js - contains state variables
  * refactoring: vars should go in state. , some should not be global
  */
+var debug = false
+var testEndReason = 0
+currentLocale = 'nl-NL'
+var dataList = []
+var dataPoint = []
+var testData = []
 var testType = 0
 var testTypeText = ""
 var subtestType = 0
