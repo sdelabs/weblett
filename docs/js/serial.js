@@ -70,5 +70,20 @@ async function getReader() {
 		
 }
 
+function sendToLETT(str) {
+	if (BLEconnected) sendBLE(str)
+	if (USBconnected) sendSerial(str)
+}
+
+function sendSerial(str) {
+	enc = new TextEncoder();
+	if (debug) console.log('sendSerial', str);
+	var bytes = enc.encode(str);
+	//console.log('bytes', bytes);
+	const writer = port.writable.getWriter();
+	writer.write(bytes);
+	writer.releaseLock();
+}
+
 
 console.info("serial.js loaded")
