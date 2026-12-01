@@ -1,36 +1,44 @@
 /* state.js - contains state variables
  * refactoring: vars should go in state. , some should not be global
  */
-var debug = false
-var testEndReason = 0
-currentLocale = 'nl-NL'
-var dataList = []
-var dataPoint = []
-var testData = []
-var testType = 0
-var testTypeText = ""
-var subtestType = 0
-var LETTnumber
-var LETTSoftwareVersion
-var LETTtime = -1
-// var starTime = -1
-var testRunning = false
-var unsavedData = false
-var samples = 0
-var testSpeed = -1, testForce = -1, testTarget = -1, testCycles = -1
-var testSpeedIndex = -1 //, testCyclesIndex = -1
-var testStarted = ""
-var sensorType
-var testValid = false
-var LETTString
-var LETTmoving = false
-var BLEconnected = false
-var USBconnected = false
 
+// --- LETT connection state
+let BLEconnected = false // not used at the moment, maybe in the future.
+let USBconnected = false
+
+// --- LETT info
+// let LETTString moved to local variable
+let LETTnumber
+let LETTSoftwareVersion
+let LETTtime = -1
+let LETTmoving = false
+
+// --- Testconfiguration
+let testType = 0
+let subtestType = 0
+let testTypeText = ""
+let testSpeed = -1, testForce = -1, testTarget = -1, testCycles = -1
+let testSpeedIndex = -1 //, testCyclesIndex = -1
+let sensorType
+
+// --- State indicators
+let testRunning = false
+let testStarted = ""
+let testEndReason = 0
+let unsavedData = false
+let debug = false
+
+// --- Measurment (related) data
+let samples = 0
+let dataList = []
+let dataPoint = []
+let testData = []
+let tareForceValue = 0
+let tareDisplacementValue = 0
+
+// --- UI related
+currentLocale = 'nl-NL'
 let startEnabled = false;
 let errorMessage = 'ERROR: Message undefined!';
-
-var tareForceValue = 0
-var tareDisplacementValue = 0
 
 console.info('state.js loaded')
