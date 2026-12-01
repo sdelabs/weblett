@@ -20,6 +20,23 @@ function tareForce() {
 	if (debug) console.log('tare Force ', tareForceValue)
 }
 
+function gripperUp() {
+	showMessage('Gripper Up', goodWarning);
+	sendToLETT(CMD.UP);
+	LETTmoving = true;
+}
+
+function gripperDown() {
+	showMessage('Gripper Down', goodWarning);
+	sendToLETT(CMD.DOWN);
+	LETTmoving = true;
+}
+
+function gripperStop() {
+	showMessage('', neutral);
+	sendToLETT(CMD.STOP);
+	LETTmoving = false;
+}
 
 
 console.info('UI-Handlers loaded')
