@@ -5,11 +5,9 @@ function saveParameterCookies() {
 	setCookie("LETTtest", testType)
 	setCookie("LETTsubtest", subtestType)
 	setCookie("LETTspeed", testSpeed)
-	setCookie("LETTspeedIndex", testSpeedIndex)
 	setCookie("LETTforce", testForce)
 	setCookie("LETTtarget", testTarget)
 	setCookie("LETTcycles", testCycles)	
-	// setCookie("LETTcyclesIndex", testCyclesIndex)	
 }
 
 function getParameterCookies() {
@@ -29,32 +27,26 @@ function getParameterCookies() {
 	if (subtestType == subtestTypeCyclic) { document.getElementById('cyclic').checked = true; updateParams('cyclic') }
 
 	testSpeed  = getCookie("LETTspeed")
-	testSpeedIndex  = getCookie("LETTspeedIndex")
 	if (testSpeed == "") testSpeed = 15
 	if (testSpeed > 40) testSpeed = 15
-	if (debug) console.log('speed=', testSpeed)
-	speedSlider.value = testSpeedIndex
-	speedText.innerText = testSpeed
+	speedInput.value = testSpeed
+	// speedText.innerText = testSpeed
 
 	testForce  = getCookie("LETTforce")
 	if (testForce == "") testForce = 10
-	if (debug) console.log('force', testForce)
-	forceSlider.value = testForce
-	forceText.innerText = testForce
+	forceInput.value = testForce
+	// forceText.innerText = testForce
 	
 	testTarget = getCookie("LETTtarget")
 	if (testTarget == "") testTarget = 10
-	if (debug) console.log('target', testTarget)
-	targetSlider.value = testTarget
-	targetText.innerText = testTarget
+	targetInput.value = testTarget
+	// targetText.innerText = testTarget
 	
 	testCycles = getCookie("LETTcycles")
-	// testCyclesIndex = getCookie("LETTcyclesIndex")
 	if (testCycles == "") testCycles = 8
 	if (debug) console.log('cycles', testCycles)
 	cyclesSpinner.value = testCycles
 	// cyclesText.innerText = testCycles
-	
 }
 
 function setCookie(cname, cvalue, exdays = 90) {
