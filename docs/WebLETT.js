@@ -265,6 +265,7 @@ function showMessage(s, c) {
 	statusText.innerText = s;
 }
 
+/*
 function gripperUp() {
 	showMessage('Gripper Up', goodWarning);
 	sendToLETT(CMD.UP);
@@ -282,6 +283,7 @@ function gripperStop() {
 	sendToLETT(CMD.STOP);
 	LETTmoving = false;
 }
+*/
 
 function toggleDebug() {
 	debug = !debug
