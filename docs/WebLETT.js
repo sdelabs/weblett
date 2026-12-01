@@ -68,10 +68,10 @@ function updateParams(modeName) {
     const p = modes[modeName];
     
     // De sliders en labels zitten in de 'param' groep
-    speedSlider.disabled  = !p.speed;
-    targetSlider.disabled = !p.target;
-    forceSlider.disabled  = !p.force;
-    cyclesSpinner.disabled = !p.cycles;
+    speedInput.disabled  = !p.speed;
+    targetInput.disabled = !p.target;
+    forceInput.disabled  = !p.force;
+    cyclesInput.disabled = !p.cycles;
 
     // visuele feedback (flets maken)
     speedText.style.opacity  = p.speed  ? "1" : "0.3";
