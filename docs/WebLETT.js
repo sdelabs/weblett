@@ -643,6 +643,7 @@ function clearData(override = false) {
 	startButton.style.backgroundColor = '#667292'
 }
 
+/*
 // If the received data is a (measurement) sample we extract, show and store the data
 function processMeasurementData(token) {
 	if (debug) console.info('process Measurement Data:', token)
@@ -763,22 +764,7 @@ function processIncoming(line) {
             if (s == 5) { sensorType = 500; document.getElementById("sensor500").checked = true }
         }
     })
-		
-	   /* 
-		if (data[i].startsWith('C')) { // End of test
-			console.log(data[i])
-			testRunning = false;
-			testEndReason = parseInt(data[i].split('C')[1]);
-			showMessage('test finished:' + TEST_END_REASONS[testEndReason], goodWarning);
-			upButton.disabled = false;
-			downButton.disabled = false;
-			startButton.innerHTML = "START";
-			saveButton.disabled = false
-			clearButton.disabled = false
-			//saveButton.style.backgroundColor = good
-		}
-	   */
-	
+			
 	if (testRunning) {
 		// showData()
 		unsavedData = true
@@ -787,7 +773,7 @@ function processIncoming(line) {
 		// myChart.update() // now in plotData
 	}
 }
-
+*/
 
 function plotData(p) {
 	if (debug) console.log('plotData', p);
