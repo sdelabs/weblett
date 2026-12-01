@@ -83,5 +83,12 @@ const TEST_END_REASONS = [
     "Ruler Timeout at Start"
 ]
 
-
+const COOKIE_NAMES = [
+    'LETTtest',
+    'LETTsubtest',
+    'LETTspeed',
+    'LETTforce',
+    'LETTtarget',
+    'LETTcycles'
+]
 console.info('constants.js loaded')
