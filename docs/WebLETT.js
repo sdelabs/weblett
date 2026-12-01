@@ -435,6 +435,7 @@ function getFilename(defaultName, extension) {
     return filename
 }
 
+/*
 function tareDisplacement() {
 	if (tareDisplacementValue == 0) {
 		tareDisplacementValue = dataPoint[posPos]
@@ -452,6 +453,7 @@ function tareForce() {
 	}
 	if (debug) console.log('tare Force ', tareForceValue)
 }
+*/
 
 function assembleMetaData() {
     // const sep = ","
