@@ -74,15 +74,15 @@ function processDeviceInfo(token) {
     }
 
     if (prefix === MSG.HW_CONFIG) {
-        const config = parseInt(token.slice(1))
-        if (config & HW_BITS.SENSOR_100)  { sensorType = 100; document.getElementById("sensor100").checked = true }
-        if (config & HW_BITS.SENSOR_500)  { sensorType = 500; document.getElementById("sensor500").checked = true }
-		if (config & HW_BITS.FOUR_POINT) { 
+        LETTHWconfig = parseInt(token.slice(1))
+        if (LETTHWconfig & HW_BITS.SENSOR_100)  { sensorType = 100; document.getElementById("sensor100").checked = true }
+        if (LETTHWconfig & HW_BITS.SENSOR_500)  { sensorType = 500; document.getElementById("sensor500").checked = true }
+		if (LETTHWconfig & HW_BITS.FOUR_POINT) { 
 	        document.getElementById("4pts").innerHTML = "4Point"
 	        document.getElementById("resLabel").style.visibility = 'visible'
 	        resRadio.disabled = false
 	    }
-	    if (config & HW_BITS.K_TYPE) { 
+	    if (LETTHWconfig & HW_BITS.K_TYPE) { 
 	        document.getElementById("ktype").innerHTML = "K-Type"
 	        document.getElementById("tmpLabel").style.visibility = 'visible'
 	    } 
