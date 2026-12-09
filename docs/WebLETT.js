@@ -316,6 +316,13 @@ function saveData() {
 		"Cycles"
     ]);
 
+	// NEW: Dynamische header op basis van beschikbare data
+	const headers = ["Time [ms]", "Extension [mm]", "Force [N]"]
+	if (LETTHWconfig & HW_BITS.FOUR_POINT) headers.push("Resistance [Ohm]")
+	if (LETTHWconfig & HW_BITS.K_TYPE)     headers.push("Temperature [°C]")
+	if (subtestType === subtestTypeCyclic) headers.push("Cycles")
+	rows.push(headers)
+	
     // 3. Data 
     // var testDataLinecount = 0;
 
