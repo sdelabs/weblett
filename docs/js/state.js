@@ -10,6 +10,7 @@ let USBconnected = false
 // let LETTString moved to local variable
 let LETTnumber
 let LETTSoftwareVersion
+let LETTHWconfig
 let LETTtime = -1
 let LETTmoving = false
 
