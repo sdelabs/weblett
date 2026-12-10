@@ -28,7 +28,6 @@ function getParameterCookies() {
 
 	testSpeed  = getCookie("LETTspeed")
 	if (testSpeed == "") testSpeed = 15
-	if (testSpeed > 40) testSpeed = 15
 	speedInput.value = testSpeed
 	// speedText.innerText = testSpeed
 
