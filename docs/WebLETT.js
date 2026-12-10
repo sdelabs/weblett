@@ -306,7 +306,8 @@ function saveData() {
 	// 2. Bouw de rijen op als een Array van Arrays (aoa)
     var rows = [];
 
-    // Headertext
+	/* 
+    // Headertext (OLD - replaced by conditional header)
     rows.push([
         "Time [ms]", 
         "Extension [mm]", 
@@ -315,6 +316,7 @@ function saveData() {
         "Temperature [°C]",
 		"Cycles"
     ]);
+	*/
 
 	// NEW: Dynamische header op basis van beschikbare data
 	const headers = ["Time [ms]", "Extension [mm]", "Force [N]"]
