@@ -38,6 +38,7 @@ const MSG = {
     RESISTANCE:  'r',
     TEMPERATURE: 'k',
     CYCLE_NUM:   'n',
+    DIRECTION:   'd', // wich direction we move in the cycle
     SW_VERSION:  'W',
     LETT_NUM:    'X',
     HW_CONFIG:   'Y',
