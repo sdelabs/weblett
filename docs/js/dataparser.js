@@ -25,6 +25,10 @@ function processMeasurementData(token) {
         dataPoint[posNum] = cycle
         document.getElementById("cycl").innerHTML = cycle
     }
+	if (prefix === MSG.DIRECTION) {
+    	const direction = parseInt(token.slice(1))
+    	dataPoint[idxDirection] = direction
+	}
 	if (prefix === MSG.RESISTANCE) { // resistance
 		const value = parseFloat(token.slice(1))
 		const resistance = value > 1250000 ? -1 : value
