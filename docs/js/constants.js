@@ -45,6 +45,13 @@ const MSG = {
     TEST_END:    'C',
 }
 
+// Waarden voor direction (in cyclic)
+const DIR = {
+    UP:   1,
+    DOWN: -1,
+    STOP: 0
+}
+
 const HW_BITS = {
     SENSOR_100:  1,    // de bitwaarden
     SENSOR_500:  2,
