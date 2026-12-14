@@ -324,7 +324,7 @@ function saveData() {
 	if (LETTHWconfig & HW_BITS.K_TYPE)     headers.push("Temperature [°C]")
 	if (subtestType === subtestTypeCyclic) {
 		headers.push("Cycles")
-		headers.push("Direction (1 is up)")
+		headers.push("Direction")
 	}
 	rows.push(headers)
 	
