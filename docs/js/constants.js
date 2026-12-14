@@ -60,7 +60,7 @@ const HW_BITS = {
     // bit 3 (8) reserved for future use
     K_TYPE:     16,
 }
-const MEASUREMENT_PREFIXES = new Set([MSG.POSITION, MSG.FORCE, MSG.TIME, MSG.RESISTANCE, MSG.TEMPERATURE, MSG.CYCLE_NUM])
+const MEASUREMENT_PREFIXES = new Set([MSG.POSITION, MSG.FORCE, MSG.TIME, MSG.RESISTANCE, MSG.TEMPERATURE, MSG.CYCLE_NUM, MSG.DIRECTION])
 const DEVICE_INFO_PREFIXES  = new Set([MSG.SW_VERSION, MSG.LETT_NUM, MSG.HW_CONFIG])
 
 // --- LETT Serial Protocol - Outgoing (all tokens start with a single letter) ------
