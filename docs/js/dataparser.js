@@ -7,22 +7,22 @@ function processMeasurementData(token) {
     
     if (prefix === MSG.POSITION) {
         const position = parseFloat(token.slice(1))
-        dataPoint[posPos] = position
+        dataPoint[idxPosition] = position
         document.getElementById("pos").innerHTML = (position - tareDisplacementValue).toFixed(2)
     }
     if (prefix === MSG.FORCE) {
         const force = parseFloat(token.slice(1))
-        dataPoint[posFor] = force
+        dataPoint[idxForce] = force
         document.getElementById("frc").innerHTML = (force - tareForceValue).toFixed(2)
     }
     if (prefix === MSG.TIME) {
         const time = parseInt(token.slice(1))
-        dataPoint[posTim] = time
+        dataPoint[idxTime] = time
         if (testRunning) document.getElementById("tim").innerHTML = time
     }
     if (prefix === MSG.CYCLE_NUM) {
         const cycle = parseInt(token.slice(1))
-        dataPoint[posNum] = cycle
+        dataPoint[idxCycle] = cycle
         document.getElementById("cycl").innerHTML = cycle
     }
 	if (prefix === MSG.DIRECTION) {
@@ -32,7 +32,7 @@ function processMeasurementData(token) {
 	if (prefix === MSG.RESISTANCE) { // resistance
 		const value = parseFloat(token.slice(1))
 		const resistance = value > 1250000 ? -1 : value
-		dataPoint[posRes] = resistance
+		dataPoint[idxResistance] = resistance
 
 		// format display value to prevent many decimals
     	const displayValue = resistance === -1 ? '-1' 
@@ -55,7 +55,7 @@ function processMeasurementData(token) {
 
 	if (prefix === MSG.TEMPERATURE) { // k-type temperature
 		const temperature = parseFloat(token.slice(1));
-		dataPoint[posTem] = temperature
+		dataPoint[idxTemperature] = temperature
 		document.getElementById("tmp").innerHTML=temperature;
 	}
 }
