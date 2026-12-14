@@ -322,7 +322,10 @@ function saveData() {
 	const headers = ["Time [ms]", "Extension [mm]", "Force [N]"]
 	if (LETTHWconfig & HW_BITS.FOUR_POINT) headers.push("Resistance [Ohm]")
 	if (LETTHWconfig & HW_BITS.K_TYPE)     headers.push("Temperature [°C]")
-	if (subtestType === subtestTypeCyclic) headers.push("Cycles")
+	if (subtestType === subtestTypeCyclic) {
+		headers.push("Cycles")
+		headers.push("Direction")
+	}
 	rows.push(headers)
 	
     // 3. Data 
