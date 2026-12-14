@@ -12,14 +12,14 @@ const subtestTypeCreep = 32; // bit 5
 const subtestTypeRelax = 64; // bit 6
 const subtestTypeCyclic = 128; // bit 7
 //
-// positions of datamembers in results
-const posTim = 0
-const posPos = 1
-const posFor = 2
-const posRes = 3
-const posTem = 4
-const posNum = 5
-const idxDirection = 6
+// indexes of datamembers in results array
+const idxTime        = 0
+const idxPosition    = 1
+const idxForce       = 2
+const idxResistance  = 3
+const idxTemperature = 4
+const idxCycle       = 5
+const idxDirection   = 6
 
 // background colors
 const good = 'limeGreen'
