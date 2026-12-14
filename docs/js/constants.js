@@ -19,6 +19,7 @@ const posFor = 2
 const posRes = 3
 const posTem = 4
 const posNum = 5
+const idxDirection = 6
 
 // background colors
 const good = 'limeGreen'
