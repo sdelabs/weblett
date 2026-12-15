@@ -27,6 +27,7 @@ function getParameterCookies() {
 	if (subtestType == subtestTypeRelax) { document.getElementById('relax').checked = true; updateParams('relax') } 
 	if (subtestType == subtestTypeCreep) { document.getElementById('creep').checked = true; updateParams('creep') }
 	if (subtestType == subtestTypeCyclic) { document.getElementById('cyclic').checked = true; updateParams('cyclic') }
+	if (testType==testTypeData) updateParams('collect')
 
 	testSpeed  = getCookie("LETTspeed")
 	if (testSpeed == "") testSpeed = 15
