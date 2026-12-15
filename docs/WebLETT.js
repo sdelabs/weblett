@@ -25,12 +25,16 @@ cyclesInput.oninput = function() {
 	testCycles = parseInt(this.value)
 }
 
+holdInput.oninput = function() {
+	testHoldtime = parseInt(this.value)
+}
+
 // A cleaner solution for setting the sliders. 
 const modes = {
-    fail:  { speed: true, target: false, force: false,  cycles: false },
-    creep:  { speed: true, target: false,  force: true, cycles: false },
-    relax:  { speed: true, target: true,  force: false, cycles: false },
-    cyclic:  { speed: true, target: true,  force: false, cycles: true }
+    fail:  { speed: true, target: false, force: false,  cycles: false, hold: false },
+    creep:  { speed: true, target: false,  force: true, cycles: false, hold: false },
+    relax:  { speed: true, target: true,  force: false, cycles: false, hold: true },
+    cyclic:  { speed: true, target: true,  force: false, cycles: true, hold: true }
 };
 
 function updateParams(modeName) {
@@ -41,6 +45,7 @@ function updateParams(modeName) {
     targetInput.disabled = !p.target;
     forceInput.disabled  = !p.force;
     cyclesInput.disabled = !p.cycles;
+    holdInput.disabled = !p.cycles;
 
     // visuele feedback (flets maken)
     speedText.style.opacity  = p.speed  ? "1" : "0.3";
