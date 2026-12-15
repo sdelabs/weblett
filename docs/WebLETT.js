@@ -89,7 +89,7 @@ function checkTestType() {
 		testType = testTypeCompression;
 		testTypeText = "Compression"
 	}
-	if (document.getElementById('data').checked) {
+	if (document.getElementById('collect').checked) {
 		// console.log('data');
 		testType = testTypeData;
 		testTypeText = "Data"
