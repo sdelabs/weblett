@@ -8,6 +8,7 @@ function saveParameterCookies() {
 	setCookie("LETTforce", testForce)
 	setCookie("LETTtarget", testTarget)
 	setCookie("LETTcycles", testCycles)	
+	setCookie("LETTholdtime", testHoldtime)	
 }
 
 function getParameterCookies() {
@@ -46,6 +47,11 @@ function getParameterCookies() {
 	if (debug) console.log('cycles', testCycles)
 	cyclesInput.value = testCycles
 	// cyclesText.innerText = testCycles
+
+	testHoldtime = getCookie("LETTholdtime")
+	if (testHoldtime == "") testHoldtime = 0
+	if (debug) console.log('holdtime', testHoldtime)
+	holdInput.value = testHoldtime
 }
 
 function setCookie(cname, cvalue, exdays = 90) {
