@@ -65,19 +65,19 @@ const DEVICE_INFO_PREFIXES  = new Set([MSG.SW_VERSION, MSG.LETT_NUM, MSG.HW_CONF
 
 // --- LETT Serial Protocol - Outgoing (all tokens start with a single letter) ------
 const CMD = {
-    TEST_TYPE:  'T',
-    SPEED:      'S',
-    FORCE:      'F',
-    TARGET:     'G',
-    CYCLES:     'N',
-    HOLD:       'H',
-    START:      'I',
-    SENSOR:     'L',
-    PRINT:      'P',
-    VERSION:    'V',
-    UP:         'A',
-    DOWN:       'B',
-    STOP:       'C',
+    TEST_TYPE: 'T',
+    SPEED:     'S',
+    FORCE:     'F',
+    TARGET:    'G',
+    CYCLES:    'N',
+    HOLDTIME:  'H',
+    START:     'I',
+    SENSOR:    'L',
+    PRINT:     'P',
+    VERSION:   'V',
+    UP:        'A',
+    DOWN:      'B',
+    STOP:      'C',
 }
 
 // --- Test End Reasons --- (LETT reports a reason number, we translate it to human readable text)
