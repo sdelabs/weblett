@@ -67,16 +67,16 @@
 	<td class="td-dk" >testtype</td>
 	<td class="td-lt">
 		<div title="extend (pull) the specimen">
-			<input type="radio" id="tensile" name="test-type" value="tensile" >
+			<input type="radio" id="tensile" name="test-type" value="tensile" onchange="testTypeChanged()">
 		 	<label for="tensile">tensile</label><!--br-->
 		</div>
 		<div  title="compress the specimen">
-			<input type="radio" id="compression" name="test-type" value="compression">
+			<input type="radio" id="compression" name="test-type" value="compression" onchange="testTypeChanged()">
 		 	<label for="compression">compression</label><!--br-->
 		</div>
 		<div title="collect data, (optional) manual control of the motor">
-			<input type="radio" id="data" name="test-type" value="manual" onchange="updateParams('collect')" >
-		 	<label for="data">data collect</label><!--br-->
+			<input type="radio" id="collect" name="test-type" value="manual" onchange="testTypeChanged()" >
+		 	<label for="collect">data collect</label><!--br-->
 		</div>
 		&nbsp;
 	</td>
