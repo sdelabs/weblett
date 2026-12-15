@@ -18,7 +18,8 @@ function processMeasurementData(token) {
     if (prefix === MSG.TIME) {
         const time = parseInt(token.slice(1))
         dataPoint[idxTime] = time
-        if (testRunning) document.getElementById("tim").innerHTML = time
+        // if (testRunning) document.getElementById("tim").innerHTML = time
+		if (testRunning) document.getElementById("tim").innerHTML = (time / 1000).toFixed(1)
     }
     if (prefix === MSG.CYCLE_NUM) {
         const cycle = parseInt(token.slice(1))
