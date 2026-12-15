@@ -34,7 +34,8 @@ const modes = {
     fail:  { speed: true, target: false, force: false,  cycles: false, hold: false },
     creep:  { speed: true, target: false,  force: true, cycles: false, hold: false },
     relax:  { speed: true, target: true,  force: false, cycles: false, hold: true },
-    cyclic:  { speed: true, target: true,  force: false, cycles: true, hold: true }
+    cyclic:  { speed: true, target: true,  force: false, cycles: true, hold: true },
+    collect:  { speed: false, target: false, force: false, cycles: false, hold: false }
 };
 
 function updateParams(modeName) {
