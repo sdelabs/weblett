@@ -16,6 +16,7 @@ const speedInput = document.getElementById('speed-input');
 const targetInput = document.getElementById('target-input');
 const forceInput = document.getElementById('force-input');
 const cyclesInput = document.getElementById('cycles-input');
+const holdInput = document.getElementById('hold-input');
 const statusText = document.getElementById('status-text');
 const freeText = document.getElementById('free-text');
 
