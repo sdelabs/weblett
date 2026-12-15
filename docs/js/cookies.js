@@ -89,17 +89,6 @@ function clearAllCookies() {
     console.log('cookies cleared')
 }
 
-/*
-function clearAllCookies() {
-	console.log('cleared cookies');
-	document.cookie = name +'=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-	document.cookie = 'LETTspeed=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-	document.cookie = 'LETTforce=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-	document.cookie = 'LETTtarget=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-	document.cookie = 'LETTcycles=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
-}
-*/
-
 // and read existing cookies
 document.cookie = 'a; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
 getParameterCookies()
