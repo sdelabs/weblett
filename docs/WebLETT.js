@@ -55,6 +55,16 @@ function updateParams(modeName) {
     // cyclesText.style.opacity = p.cycles ? "1" : "0.3";
 }
 
+function testTypeChanged() {
+    if (document.getElementById('collect').checked) {
+        updateParams('collect')
+    } else {
+        // herstel de staat op basis van de huidige subtest
+        const subtest = document.querySelector('input[name="test-sub"]:checked')
+        if (subtest) updateParams(subtest.value)
+    }
+}
+
 function sensorClicked(s) {
     if (s == 100) {
         sensorType = 100
