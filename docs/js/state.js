@@ -23,6 +23,7 @@ let testSpeed
 let testForce
 let testTarget
 let testCycles
+let testHoldtime
 
 // --- State indicators
 let testRunning = false
