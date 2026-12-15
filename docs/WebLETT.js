@@ -178,6 +178,7 @@ function makeStartString() {
             CMD.FORCE     + testForce +
             CMD.TARGET    + testTarget +
             CMD.CYCLES    + testCycles +
+            CMD.HOLDTIME  + testHoldtime +
             CMD.START     + '\n'
 }
 
