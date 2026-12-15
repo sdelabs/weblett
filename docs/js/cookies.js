@@ -18,7 +18,6 @@ function getParameterCookies() {
 	if (debug) console.log('LETTtest', testType)
 	if (testType==testTypeTensile) document.getElementById('tensile').checked = true
 	if (testType==testTypeCompression) document.getElementById('compression').checked = true
-	if (testType==testTypeTensile) document.getElementById('tensile').checked = true
 	if (testType==testTypeData) document.getElementById('collect').checked = true
 
 	subtestType  = getCookie("LETTsubtest")
