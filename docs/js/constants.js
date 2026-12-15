@@ -70,6 +70,7 @@ const CMD = {
     FORCE:      'F',
     TARGET:     'G',
     CYCLES:     'N',
+    HOLD:       'H',
     START:      'I',
     SENSOR:     'L',
     PRINT:      'P',
@@ -98,6 +99,7 @@ const COOKIE_NAMES = [
     'LETTspeed',
     'LETTforce',
     'LETTtarget',
-    'LETTcycles'
+    'LETTcycles',
+    'LETTholdtime'
 ]
 console.info('constants.js loaded')
