@@ -38,5 +38,25 @@ function gripperStop() {
 	LETTmoving = false;
 }
 
+clearButton.addEventListener('click', function() {
+    if (!clearConfirmPending) {
+        clearConfirmPending = true
+        clearButton.innerHTML = "SURE?"
+        clearButton.style.backgroundColor = badWarning
+        showMessage('Click CLEAR again to confirm, or wait', badWarning)
+        setTimeout(() => {
+            clearConfirmPending = false
+            clearButton.innerHTML = "CLEAR"
+            clearButton.style.backgroundColor = ''
+            showMessage('', neutral)
+        }, 3000)
+    } else {
+        clearConfirmPending = false
+        clearButton.innerHTML = "CLEAR"
+        clearButton.style.backgroundColor = ''
+        showMessage('', neutral)
+        clearData()
+    }
+})
 
 console.info('UI-Handlers loaded')
