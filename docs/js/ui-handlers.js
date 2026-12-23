@@ -4,7 +4,7 @@
 // Used in manual operation (automatic tests will tare the values automatically
 function tareDisplacement() {
 	if (tareDisplacementValue == 0) {
-		tareDisplacementValue = dataPoint[posPos]
+		tareDisplacementValue = dataPoint[idxPosition]
 	} else {
 		tareDisplacementValue = 0
 	}
@@ -13,7 +13,7 @@ function tareDisplacement() {
 
 function tareForce() {
 	if (tareForceValue == 0) {
-		tareForceValue = dataPoint[posFor]
+		tareForceValue = dataPoint[idxForce]
 	} else {
 		tareForceValue = 0
 	}
