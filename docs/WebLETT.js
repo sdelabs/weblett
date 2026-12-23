@@ -431,6 +431,7 @@ function saveDataCSV(filename) {
 */
 
 function clearData(override = false) {
+	/*
 	if (override) {
 		if (confirm("delete unsaved data?")) {
 			console.log('delete')
@@ -439,6 +440,7 @@ function clearData(override = false) {
 			return
 		}			
 	}
+	*/
 
 	if (checkUnsavedData() && !override) return
 	myChart.config.data.datasets[0].data = [] // Force
