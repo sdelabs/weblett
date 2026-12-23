@@ -41,7 +41,7 @@ let tareForceValue = 0
 let tareDisplacementValue = 0
 
 // --- UI related
-currentLocale = 'nl-NL'
+// currentLocale = 'nl-NL'
 let startEnabled = false;
 let errorMessage = 'ERROR: Message undefined!';
 let clearConfirmPending = false
