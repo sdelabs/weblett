@@ -44,5 +44,6 @@ let tareDisplacementValue = 0
 currentLocale = 'nl-NL'
 let startEnabled = false;
 let errorMessage = 'ERROR: Message undefined!';
+let clearConfirmPending = false
 
 console.info('state.js loaded')
