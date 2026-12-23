@@ -55,7 +55,7 @@ clearButton.addEventListener('click', function() {
         clearButton.innerHTML = "CLEAR"
         clearButton.style.backgroundColor = ''
         showMessage('', neutral)
-        clearData()
+        clearData(true)
     }
 })
 
