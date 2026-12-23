@@ -327,18 +327,6 @@ function saveData() {
 	// 2. Bouw de rijen op als een Array van Arrays (aoa)
     var rows = [];
 
-	/* 
-    // Headertext (OLD - replaced by conditional header)
-    rows.push([
-        "Time [ms]", 
-        "Extension [mm]", 
-        "Force [N]", 
-        "Resistance [Ohm]", 
-        "Temperature [°C]",
-		"Cycles"
-    ]);
-	*/
-
 	// NEW: Dynamische header op basis van beschikbare data
 	const headers = ["Time [ms]", "Extension [mm]", "Force [N]"]
 	if (LETTHWconfig & HW_BITS.FOUR_POINT) headers.push("Resistance [Ohm]")
@@ -378,62 +366,7 @@ function saveData() {
         startButton.style.backgroundColor = '#667292';
     }
     unsavedData = false;
-	// Also save XLSX data
-	// saveDataCSV(filename.split(".")[0]+'.csv')
 }
-
-/* Obsolete (unless one doesn't want excel format)
-function saveDataCSV(filename) {
-  if (debug) console.info('SaveDataCVS ', filename)
-  // Metadata bevat de meetparameters
-  assembleMetaData()
-
-  if (!filename) return // should never happen, filename is set in savedata
-
-  // Prepare the CSV content
-  var csvContent = "Time [ms];Extension [mm];Force [N];Resistance [Ohm];Temperature [°C]\n";
-
-  // Iterate over the dataset and append each row to the CSV content
-  testDataLinecount = 0
-  if (debug) console.log('current locale', currentLocale)
-  dataList.forEach(function(data) {
-	if (debug) console.log('data', data)
-	// US - International
-	// var row = Object.values(data).join(";") // Join the values with semicolons
-	// NL-nl - met komma in plaats van decimale punt
-	var row = Object.values(data)
-  		.map(value => typeof value === 'number' ? value.toLocaleString(currentLocale, { useGrouping: false }) : value)
-  		.join(";");
-	if (testDataLinecount < testData.length) {
-		csvContent += row + testData[testDataLinecount] + "\n"
-		testDataLinecount += 1
-	} else {
-		csvContent += row + "\n"
-	}
-  })
-
-  // Create a blob with the CSV content
-  var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-
-  // Check if the browser supports the 'msSaveOrOpenBlob' method (for IE)
- 	// Create a temporary link element
-	var link = document.createElement("a");
-	if (link.download !== undefined) {
-	  // Set the download attribute and the object URL to the link
-	  link.setAttribute("href", URL.createObjectURL(blob));
-	  link.setAttribute("download", filename);
-
-	  // Simulate a click on the link to trigger the download
-	  link.style.visibility = "hidden";
-	  document.body.appendChild(link);
-	  link.click();
-	  document.body.removeChild(link);
-
-	  startButton.style.backgroundColor = '#667292'
-	  //unsavedData = false
-  }
-}
-*/
 
 function clearData(override = false) {
 	if (debug) console.log('cleardata, override: ', override)
