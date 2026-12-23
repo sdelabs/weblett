@@ -432,16 +432,6 @@ function saveDataCSV(filename) {
 */
 
 function clearData(override = false) {
-	/*
-	if (override) {
-		if (confirm("delete unsaved data?")) {
-			console.log('delete')
-		} else {
-			console.log('return')
-			return
-		}			
-	}
-	*/
 	if (debug) console.log('cleardata, override: ', override)
 	if (checkUnsavedData() && !override) return
 	myChart.config.data.datasets[0].data = [] // Force
@@ -450,12 +440,15 @@ function clearData(override = false) {
 	myChart.config.data.datasets[3].data = [] // Temperature
 	myChart.update('none')
 	dataList = []
+	samples = 0
+	document.getElementById('smpl').innerHTML = samples
 	clearButton.disabled = true
 	saveButton.disabled = true
 	unsavedData = false
 	showMessage('', neutral)
 	// https://www.geeksforgeeks.org/how-to-change-text-label-orientation-on-x-axis-in-chart-js/
 	// myChart.options.scales.y.title.text='New Label'
+	// TODO: should be a named color.
 	startButton.style.backgroundColor = '#667292'
 }
 
