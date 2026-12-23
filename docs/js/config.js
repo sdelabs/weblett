@@ -30,7 +30,8 @@ const SENSOR_LIMITS = {
     s500: 5000  // max Newton voor 500kg sensor
 };
 
-const BAUDRATE = 115200; // Voor de seriële verbinding
+// TODO: put this in constants (and use it actually - speed is now hardcoded 38400)
+// const BAUDRATE = 115200; // Voor de seriële verbinding
 
 
 // Dit is een slimme truc: in plaats van overal document.getElementById() te moeten roepen,
