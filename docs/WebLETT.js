@@ -46,7 +46,7 @@ function updateParams(modeName) {
     targetInput.disabled = !p.target;
     forceInput.disabled  = !p.force;
     cyclesInput.disabled = !p.cycles;
-    holdInput.disabled = !p.cycles;
+    holdInput.disabled   = !p.hold;
 
     // visuele feedback (flets maken)
     speedText.style.opacity  = p.speed  ? "1" : "0.3";
