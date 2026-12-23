@@ -1,6 +1,7 @@
 // Toggle the locale for data saving
 // nl-NL is for Dutch installs of Excel (not neccesaraly Dutch Language !)
 // en-US is for non Dutch
+/* 
 const toggleLocale = document.getElementById('toggle-locale');
 toggleLocale.addEventListener('click', () => {
     // 1. Draai de status om
@@ -8,6 +9,7 @@ toggleLocale.addEventListener('click', () => {
     // 2. Pas de tekst in de cell aan
 	toggleLocale.textContent = (currentLocale === 'nl-NL') ? 'data (NL)' : 'data (US)';
 });
+*/
 
 speedInput.oninput = function() {
     testSpeed = parseInt(this.value)
@@ -290,14 +292,15 @@ function getFilename(defaultName, extension) {
 }
 
 function assembleMetaData() {
-    const sep = (currentLocale === 'nl-NL') ? ';' : ','
-    const cell = (text) => sep + sep + text  // helper: tekst in derde kolom
+    // const sep = (currentLocale === 'nl-NL') ? ';' : ','
+    // const cell = (text) => sep + sep + text  // helper: tekst in derde kolom
+    const cell = (text) => [null, null, text]  // helper: tekst in derde kolom
 
     const meta = [
-        "",
+        [],
         cell("LETT number: "   + LETTnumber),
         cell("SW Version: "    + LETTSoftwareVersion),
-        "",
+        [],
         cell("Test parameters"),
         cell("Sensor: "        + sensorType + "kg"),
         cell("Test type: "     + testTypeText),
@@ -305,7 +308,7 @@ function assembleMetaData() {
         cell("Force limit: "   + testForce),
         cell("Displacement: "  + testTarget),
         cell("Cycles: "        + testCycles),
-        "",
+        [],
         cell("Test started: "  + testStarted),
         cell("Final state: "   + TEST_END_REASONS[testEndReason]),
         cell("Comment: "       + freeText.value)
@@ -352,9 +355,10 @@ function saveData() {
 	dataList.forEach(function(data, index) {
 	    var rowValues = Object.values(data)
 	    if (index < metaData.length) { // if there is still metaData available
-	        const sep = (currentLocale === 'nl-NL') ? ';' : ','
-	        var metaCells = metaData[index].split(sep).map(cell => cell === "" ? null : cell)
-	        rowValues = rowValues.concat(metaCells)
+	        // const sep = (currentLocale === 'nl-NL') ? ';' : ','
+	        // var metaCells = metaData[index].split(sep).map(cell => cell === "" ? null : cell)
+	        // rowValues = rowValues.concat(metaCells)
+			rowValues = rowValues.concat(metaData[index])
 	    }
 	    rows.push(rowValues)
 	})
