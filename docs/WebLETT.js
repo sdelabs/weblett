@@ -173,7 +173,6 @@ function checkTestCycles() {
 
 function checkUnsavedData() {
 	if (debug) console.log('unsavedData', unsavedData)
-		console.log('checkunsaveddata: ', unsavedData)
 
 	if (unsavedData) {
 		startEnabled = false;
@@ -443,7 +442,7 @@ function clearData(override = false) {
 		}			
 	}
 	*/
-	console.log('cleardata, override: ', override)
+	if (debug) console.log('cleardata, override: ', override)
 	if (checkUnsavedData() && !override) return
 	myChart.config.data.datasets[0].data = [] // Force
 	myChart.config.data.datasets[1].data = [] // Resistance
