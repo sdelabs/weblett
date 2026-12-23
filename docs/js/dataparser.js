@@ -39,19 +39,7 @@ function processMeasurementData(token) {
     	const displayValue = resistance === -1 ? '-1' 
         	: value < 1000 ? resistance.toFixed(2) 
         	: resistance.toFixed(0)
-    	document.getElementById("res").innerHTML = displayValue
-
-		/* inconsistent behaviour in excel / csv output (-1 is interpreted as String) 
-		if (value < 1000) {
-			resistance = value.toFixed(2)
-		} else if (value > 1250000) { // consider this as overflow value
-			resistance = -1
-		} else {
-			resistance = value.toFixed(0)
-		}
-		*/
-		
-		document.getElementById("res").innerHTML=resistance;
+    	document.getElementById("res").innerHTML = displayValue		
 	}
 
 	if (prefix === MSG.TEMPERATURE) { // k-type temperature
